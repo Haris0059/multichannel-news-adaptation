@@ -10,7 +10,7 @@ ARTICLES_PATH = Path("data/processed/cleaned.jsonl")
 SPLIT_PATH = Path("data/split.json")
 OUT_PATH = Path("data/processed/posts.jsonl")
 
-MODEL = "anthropic/claude-haiku-4-5"
+MODEL = "anthropic/claude-haiku-5-5"
 PROMPTS = ["fact_rule", "no_rule"]
 
 CHANNELS = {
