@@ -59,7 +59,7 @@ python src/analyze.py          # results/figures/
 
 ## Posts and test set
 
-`generate_posts.py` and `llm_label.py` call Haris's API. Put the key in a gitignored `.env` file in the repo root: `HARIS_AI_KEY=sk-hr-...`.
+`generate_posts.py` and `llm_label.py` call Haris's API. Put the key in a gitignored `.env` file in the repo root: `AI_KEY=sk-hr-...`.
 
 ```bash
 python src/generate_posts.py        # test split: 25 articles x 3 channels x 2 languages x 3 variants
@@ -85,5 +85,5 @@ python src/evaluate.py         # results/evaluation/metrics.csv, rates.csv, erro
 
 ## LLM labelling
 
-Put Haris's API key in a gitignored `.env` file in the repo root (`HARIS_AI_KEY=sk-hr-...`), then run `python src/llm_label.py` to label the train-split articles with every model in `MODELS`, or `python src/llm_label.py <model>` for one model.
+Put Haris's API key in a gitignored `.env` file in the repo root (`AI_KEY=sk-hr-...`), then run `python src/llm_label.py` to label the train-split articles with every model in `MODELS`, or `python src/llm_label.py <model>` for one model.
 Labels are saved per model in `data/processed/llm_labels/`; if the quota runs out, run it again later and it continues where it stopped.

@@ -9,7 +9,7 @@ from pathlib import Path
 import requests
 
 API_URL = "https://ai.haris.rip/api/v1/chat/completions"
-API_KEY_ENV = "HARIS_AI_KEY"
+API_KEY_ENV = "AI_KEY"
 ENV_PATH = Path(".env")
 MODELS = [
     "anthropic/claude-opus-5-5",
