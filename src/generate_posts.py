@@ -1,34 +1,18 @@
 import json
-import random
 import sys
-import threading
-import time
-from concurrent.futures import ThreadPoolExecutor, as_completed
-from datetime import date
 from pathlib import Path
 
 import requests
 
-from llm_label import API_URL, RETRIES, RETRY_WAIT, TIMEOUT, read_api_key
+from llm_label import API_URL, TIMEOUT, read_api_key
 
 ARTICLES_PATH = Path("data/processed/cleaned.jsonl")
 SPLIT_PATH = Path("data/split.json")
 OUT_PATH = Path("data/processed/posts.jsonl")
-SEED = 42
-# requests run in parallel; Mistral's free plan rate-limits, so it gets fewer at once
-WORKERS = 8
-MISTRAL_WORKERS = 2
-mistral_slots = threading.Semaphore(MISTRAL_WORKERS)
 
-# (tag, model, effort, prompt); the proposal's setup is gemini with the fact rule.
-# the test split also gets gemini without the rule (prompt effect) and a weak model
-# without the rule (more errors to find)
-MAIN_VARIANT = ("gemini", "google/gemini-3.8-flash", "low", "fact_rule")
-TEST_VARIANTS = [
-    MAIN_VARIANT,
-    ("gemini", "google/gemini-3.8-flash", "low", "no_rule"),
-    ("weak", "mistral/ministral-8b-latest", None, "no_rule"),
-]
+MODEL = "anthropic/claude-haiku-4-5"
+PROMPTS = ["fact_rule", "no_rule"]
+
 CHANNELS = {
     "instagram": "an Instagram caption: 2 to 4 short sentences, a friendly tone, "
     "a few emojis and 3 to 5 hashtags at the end",
@@ -39,26 +23,24 @@ CHANNELS = {
 }
 LANGUAGES = {"en": "English", "bs": "Bosnian (Latin script)"}
 FACT_RULE = (
-    "Keep every name, organisation, place, date, time and number exactly as in the "
+    " Keep every name, organisation, place, date, time and number exactly as in the "
     "article. Do not add facts that are not in the article."
 )
 
 
-def post_id(slug, channel, lang, tag, prompt):
-    return f"{slug}__{channel}__{lang}__{tag}__{prompt}"
-
-
-def messages_for(article, channel, lang, prompt):
+def build_prompt(article, channel, language, prompt):
     instruction = (
         f"Rewrite the IBU news article below as {CHANNELS[channel]}. "
-        f"Write in {LANGUAGES[lang]}. Return only the post text."
+        f"Write in {LANGUAGES[language]}. Return only the post text."
     )
+
     if prompt == "fact_rule":
-        instruction += " " + FACT_RULE
+        instruction += FACT_RULE
+
     return [
         {
             "role": "system",
-            "content": "You write posts for International Burch University (IBU).",
+            "content": "You write posts for International Burch University.",
         },
         {
             "role": "user",
@@ -67,102 +49,50 @@ def messages_for(article, channel, lang, prompt):
     ]
 
 
-def call_model(model, effort, messages, api_key):
+def call_model(messages, api_key):
     headers = {"Authorization": f"Bearer {api_key}"}
-    body = {"model": model, "messages": messages}
-    if effort:
-        body["reasoning_effort"] = effort
-    for attempt in range(1, RETRIES + 1):
-        response = requests.post(API_URL, headers=headers, json=body, timeout=TIMEOUT)
-        # 502/503 are safe to retry; a Mistral 429 is its free-plan rate limit
-        retry = response.status_code in (502, 503) or (
-            response.status_code == 429 and model.startswith("mistral/")
-        )
-        if retry and attempt < RETRIES:
-            time.sleep(RETRY_WAIT * attempt)
-            continue
-        response.raise_for_status()
-        return response.json()["choices"][0]["message"]["content"].strip()
+    body = {"model": MODEL, "messages": messages}
+    response = requests.post(API_URL, headers=headers, json=body, timeout=TIMEOUT)
+    response.raise_for_status()
 
-
-def generate(job, api_key):
-    article, split, (tag, model, effort, prompt), channel, lang = job
-    messages = messages_for(article, channel, lang, prompt)
-    if model.startswith("mistral/"):
-        with mistral_slots:
-            text = call_model(model, effort, messages, api_key)
-    else:
-        text = call_model(model, effort, messages, api_key)
-    return {
-        "id": post_id(article["slug"], channel, lang, tag, prompt),
-        "slug": article["slug"],
-        "split": split,
-        "channel": channel,
-        "lang": lang,
-        "model": tag,
-        "model_id": model,
-        "prompt": prompt,
-        "date": date.today().isoformat(),
-        "text": text,
-    }
+    return response.json()["choices"][0]["message"]["content"].strip()
 
 
 def main():
     api_key = read_api_key()
+
     if not api_key:
-        sys.exit("put HARIS_AI_KEY=sk-hr-... in .env first")
-    # e.g. "test", "train val", and an optional number to stop after that many posts
-    splits = [a for a in sys.argv[1:] if not a.isdigit()] or ["test"]
-    limit = next((int(a) for a in sys.argv[1:] if a.isdigit()), None)
+        sys.exit("put AI_KEY in .env")
 
     with SPLIT_PATH.open("r", encoding="utf-8") as f:
-        split_of = {
-            slug: name for name, slugs in json.load(f).items() for slug in slugs
-        }
+        test_slugs = set(json.load(f)["test"])
+
     with ARTICLES_PATH.open("r", encoding="utf-8") as f:
         articles = [json.loads(line) for line in f]
 
-    jobs = []
-    for article in sorted(articles, key=lambda a: a["slug"]):
-        split = split_of[article["slug"]]
-        if split not in splits:
-            continue
-        variants = TEST_VARIANTS if split == "test" else [MAIN_VARIANT]
-        for variant in variants:
-            for channel in CHANNELS:
-                for lang in LANGUAGES:
-                    jobs.append((article, split, variant, channel, lang))
-    # shuffled, so a run stopped early still covers every channel, language and model
-    random.Random(SEED).shuffle(jobs)
+    articles = [a for a in articles if a["slug"] in test_slugs]
+    articles = articles[:5]  # testing purposes
 
-    done = set()
-    if OUT_PATH.exists():
-        with OUT_PATH.open("r", encoding="utf-8") as f:
-            done = {json.loads(line)["id"] for line in f}
-    todo = [
-        job
-        for job in jobs
-        if post_id(job[0]["slug"], job[3], job[4], job[2][0], job[2][3]) not in done
-    ][:limit]
+    with OUT_PATH.open("w", encoding="utf-8") as f:
+        for article in articles:
+            for prompt in PROMPTS:
+                for channel in CHANNELS:
+                    for language in LANGUAGES:
+                        messages = build_prompt(article, channel, language, prompt)
+                        text = call_model(messages, api_key)
 
-    # only this thread writes the file, so lines never mix
-    failed = 0
-    OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    with OUT_PATH.open("a", encoding="utf-8") as f, ThreadPoolExecutor(WORKERS) as pool:
-        futures = {pool.submit(generate, job, api_key): job for job in todo}
-        for n, future in enumerate(as_completed(futures), 1):
-            try:
-                record = future.result()
-            except requests.RequestException as e:
-                # skipped; the next run tries it again
-                failed += 1
-                print(f"{n}/{len(todo)} failed: {e}")
-                continue
-            f.write(json.dumps(record, ensure_ascii=False) + "\n")
-            f.flush()
-            print(f"{n}/{len(todo)} {record['id']}")
+                        post = {
+                            "id": f"{article['slug']}__{channel}__{language}__{prompt}",
+                            "slug": article["slug"],
+                            "channel": channel,
+                            "lang": language,
+                            "model": MODEL,
+                            "prompt": prompt,
+                            "text": text,
+                        }
 
-    print(f"saved {len(todo) - failed} posts to {OUT_PATH}, {failed} failed")
+                        f.write(json.dumps(post, ensure_ascii=False) + "\n")
+                        print(post["id"])
 
 
 if __name__ == "__main__":
