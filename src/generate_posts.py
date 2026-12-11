@@ -71,7 +71,7 @@ def main():
         articles = [json.loads(line) for line in f]
 
     articles = [a for a in articles if a["slug"] in test_slugs]
-    articles = articles[:5]  # testing purposes
+    # articles = articles[:5]  # testing purposes
 
     with OUT_PATH.open("w", encoding="utf-8") as f:
         for article in articles:
