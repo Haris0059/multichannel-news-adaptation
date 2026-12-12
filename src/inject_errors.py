@@ -9,17 +9,19 @@ from llm_label import read_api_key
 OUT_PATH = Path("data/processed/posts_injected.jsonl")
 SEED = 42
 INJECT_SHARE = 1 / 3
+FACT_TYPES = ["person name", "organisation", "place", "date or time", "number"]
 
 INJECT_RULE = (
     "We are building a test set for a tool that detects changed facts in posts. "
-    "Pick one name, organisation, place, date, time or number in the post below "
-    "and give a plausible but wrong replacement for it. "
-    'Return only JSON: {"old": "...", "new": "..."}, where "old" is copied exactly from the post.'
+    "Pick one {fact_type} in the post below and give a plausible but wrong replacement for it. "
+    "If the post has none, pick any name, place, date or number instead. "
+    'Return only JSON: {{"old": "...", "new": "..."}}, where "old" is copied exactly from the post.'
 )
 
 
-def inject(post, api_key):
-    messages = [{"role": "user", "content": f"{INJECT_RULE}\n\n{post['text']}"}]
+def inject(post, api_key, fact_type):
+    rule = INJECT_RULE.format(fact_type=fact_type)
+    messages = [{"role": "user", "content": f"{rule}\n\n{post['text']}"}]
 
     try:
         change = json.loads(call_model(messages, api_key))
@@ -35,7 +37,11 @@ def inject(post, api_key):
         "source_id": post["id"],
         "injected": True,
         "text": post["text"].replace(change["old"], change["new"], 1),
-        "change": {**change, "start": post["text"].index(change["old"])},
+        "change": {
+            **change,
+            "start": post["text"].index(change["old"]),
+            "asked_type": fact_type,
+        },
     }
 
 
@@ -50,8 +56,9 @@ def main():
     saved = 0
 
     with OUT_PATH.open("w", encoding="utf-8") as f:
-        for post in chosen:
-            result = inject(post, api_key)
+        for i, post in enumerate(chosen):
+            fact_type = FACT_TYPES[i % len(FACT_TYPES)]
+            result = inject(post, api_key, fact_type)
             if result is None:
                 print(f"skipped {post['id']}")
                 continue
