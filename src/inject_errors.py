@@ -2,9 +2,9 @@ import json
 import random
 from pathlib import Path
 
+from ai import ask, read_api_key
+from generate_posts import MODEL
 from generate_posts import OUT_PATH as POSTS_PATH
-from generate_posts import call_model
-from llm_label import read_api_key
 
 OUT_PATH = Path("data/processed/posts_injected.jsonl")
 SEED = 42
@@ -19,12 +19,12 @@ INJECT_RULE = (
 )
 
 
-def inject(post, api_key, fact_type):
+def inject(post, fact_type):
     rule = INJECT_RULE.format(fact_type=fact_type)
     messages = [{"role": "user", "content": f"{rule}\n\n{post['text']}"}]
 
     try:
-        change = json.loads(call_model(messages, api_key))
+        change = json.loads(ask(MODEL, messages))
     except json.JSONDecodeError:
         return None
 
@@ -46,7 +46,7 @@ def inject(post, api_key, fact_type):
 
 
 def main():
-    api_key = read_api_key()
+    read_api_key()  # stops here if the key is missing, before the old file is emptied
 
     with POSTS_PATH.open("r", encoding="utf-8") as f:
         posts = [json.loads(line) for line in f]
@@ -58,7 +58,7 @@ def main():
     with OUT_PATH.open("w", encoding="utf-8") as f:
         for i, post in enumerate(chosen):
             fact_type = FACT_TYPES[i % len(FACT_TYPES)]
-            result = inject(post, api_key, fact_type)
+            result = inject(post, fact_type)
             if result is None:
                 print(f"skipped {post['id']}")
                 continue

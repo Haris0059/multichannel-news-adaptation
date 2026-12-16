@@ -1,10 +1,7 @@
 import json
-import sys
 from pathlib import Path
 
-import requests
-
-from llm_label import API_URL, TIMEOUT, read_api_key
+from ai import ask, read_api_key
 
 ARTICLES_PATH = Path("data/processed/cleaned.jsonl")
 SPLIT_PATH = Path("data/split.json")
@@ -49,20 +46,8 @@ def build_prompt(article, channel, language, prompt):
     ]
 
 
-def call_model(messages, api_key):
-    headers = {"Authorization": f"Bearer {api_key}"}
-    body = {"model": MODEL, "messages": messages}
-    response = requests.post(API_URL, headers=headers, json=body, timeout=TIMEOUT)
-    response.raise_for_status()
-
-    return response.json()["choices"][0]["message"]["content"].strip()
-
-
 def main():
-    api_key = read_api_key()
-
-    if not api_key:
-        sys.exit("put AI_KEY in .env")
+    read_api_key()  # stops here if the key is missing, before the old file is emptied
 
     with SPLIT_PATH.open("r", encoding="utf-8") as f:
         test_slugs = set(json.load(f)["test"])
@@ -79,7 +64,7 @@ def main():
                 for channel in CHANNELS:
                     for language in LANGUAGES:
                         messages = build_prompt(article, channel, language, prompt)
-                        text = call_model(messages, api_key)
+                        text = ask(MODEL, messages)
 
                         post = {
                             "id": f"{article['slug']}__{channel}__{language}__{prompt}",
