@@ -1,20 +1,17 @@
 import json
-import os
 import re
 import sys
-import time
 from datetime import date
 from pathlib import Path
 
 import requests
 
-API_URL = "https://ai.haris.rip/api/v1/chat/completions"
-API_KEY_ENV = "AI_KEY"
-ENV_PATH = Path(".env")
+from ai import ask, read_api_key
+
 MODELS = [
     "anthropic/claude-opus-5-5",
     "anthropic/claude-sonnet-5-5",
-    "google/gemini-3.8-flash",
+    "google/gemini-4-hydrogen",
     "openai/gpt-6.1-sol",
 ]
 # sent as reasoning_effort; medium is the highest level every model accepts
@@ -24,10 +21,6 @@ ARTICLES_PATH = Path("data/processed/cleaned.jsonl")
 SPLIT_PATH = Path("data/split.json")
 RULES_PATH = Path("docs/labelling_rules.md")
 OUT_DIR = Path("data/processed/llm_labels")
-TIMEOUT = 360
-RETRIES = 3
-# wait before retrying a failed upstream call
-RETRY_WAIT = 30
 # only the rule sections go into the prompt, not the open questions and normalisation notes
 RULES_END = "\n## Open questions"
 
@@ -41,33 +34,8 @@ INSTRUCTIONS = (
 )
 
 
-def read_api_key():
-    """Take the key from the environment, or from the gitignored .env file."""
-    if os.environ.get(API_KEY_ENV):
-        return os.environ[API_KEY_ENV]
-    if ENV_PATH.exists():
-        for line in ENV_PATH.read_text(encoding="utf-8").splitlines():
-            name, _, value = line.partition("=")
-            if name.strip() == API_KEY_ENV:
-                return value.strip()
-    return None
-
-
 def model_path(model):
     return OUT_DIR / f"{model.replace('/', '__')}.jsonl"
-
-
-def call_model(model, messages, api_key):
-    headers = {"Authorization": f"Bearer {api_key}"}
-    body = {"model": model, "messages": messages, "reasoning_effort": EFFORT}
-    for attempt in range(1, RETRIES + 1):
-        response = requests.post(API_URL, headers=headers, json=body, timeout=TIMEOUT)
-        # a 429 (quota used up) raises below, so main skips to the next model
-        if response.status_code in (502, 503) and attempt < RETRIES:
-            time.sleep(RETRY_WAIT * attempt)
-            continue
-        response.raise_for_status()
-        return response.json()["choices"][0]["message"]["content"]
 
 
 def parse_items(raw):
@@ -105,7 +73,7 @@ def locate(items, text):
     return spans, rejected
 
 
-def label_with(model, articles, rules, api_key):
+def label_with(model, articles, rules):
     out_path = model_path(model)
     done = set()
     if out_path.exists():
@@ -119,7 +87,7 @@ def label_with(model, articles, rules, api_key):
                 {"role": "system", "content": rules + "\n\n" + INSTRUCTIONS},
                 {"role": "user", "content": article["content"]},
             ]
-            raw = call_model(model, messages, api_key)
+            raw = ask(model, messages, reasoning_effort=EFFORT)
             items = parse_items(raw)
             spans, rejected = locate(items or [], article["content"])
             record = {
@@ -139,9 +107,7 @@ def label_with(model, articles, rules, api_key):
 
 
 def main():
-    api_key = read_api_key()
-    if not api_key:
-        sys.exit(f"put {API_KEY_ENV}=sk-hr-... in {ENV_PATH} first")
+    read_api_key()  # stops here if the key is missing
 
     rules = RULES_PATH.read_text(encoding="utf-8").split(RULES_END)[0]
     # NER training data comes from the train split only
@@ -154,7 +120,7 @@ def main():
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     for model in sys.argv[1:] or MODELS:
         try:
-            label_with(model, articles, rules, api_key)
+            label_with(model, articles, rules)
         except requests.RequestException as e:
             # skip a broken model; its finished articles stay saved for the next run
             print(f"{model}: failed, skipping ({e})")
