@@ -25,6 +25,7 @@
 - 22.11.2026 - Wrote the README pipeline diagram and data section (applied with AI assistance)
 - 22.11.2026 - Built test set v1 (60 posts) with AI pre-labelling and AI correction; team manual check still to do (applied with AI assistance)
 - 22.11.2026 - Ran the baseline and the first evaluation on test set v1 (`results/`)
+- 17.12.2026 - Built the NER main method: training data from the LLM labels, fine-tuning and predictions on the test posts with XLM-R and BERTić (`src/ner_data.py`, `src/ner_train.py`, `src/ner_predict.py`, applied with AI assistance)
 
 ## Abdurrahman Beširović
 - 06.11.2026 - Wrote the fact normalisation for dates, numbers, names and organisations (`src/normalize.py`, applied with AI assistance)
