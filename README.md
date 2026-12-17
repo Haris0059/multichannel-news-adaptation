@@ -19,36 +19,44 @@ Activate the venv again in every new terminal.
 
 ## Pipeline
 
-Each step reads the previous step's file and writes its own. Green steps are our own work, grey steps are external models or services.
+Each step reads the previous step's file and writes its own. Green steps are our own work, grey steps are external models or services, and dashed steps are not written yet.
 
 ```mermaid
 flowchart LR
     CMS[(IBU CMS<br/>GraphQL API)]:::ext --> F[fetch_articles.py] --> C[clean.py] --> S[split.py]
-    S --> G[generate_posts.py] --> I[inject_errors.py]
-    GEM[Gemini 3.8 Flash<br/>Ministral 8B]:::ext -.-> G
-    I --> T[make_test_tasks.py<br/>prefill_test_set.py<br/>team check<br/>build_test_set.py]
-    PRE[Gemini 3.8 Flash<br/>pre-labels]:::ext -.-> T
-    I --> B[baseline.py<br/>regex + capitalised words]
-    S --> L[llm_label.py<br/>NER training data]
-    LLM[Opus, Sonnet, Gemini, GPT<br/>via ai.haris.rip]:::ext -.-> L
+    S -- 25 test articles --> G[generate_posts.py<br/>300 posts] --> I[inject_errors.py<br/>50 posts with one error]
+    HAI[Claude Haiku 5.5]:::ext -.-> G
+    HAI -.-> I
+    G --> P[pick_test_posts.py<br/>102 posts]
+    I --> P
+    P --> LP[label_posts.py<br/>correct / changed / added] --> H[team check] --> T[build_test_set.py]
+    OPUS[Claude Opus 5.5]:::ext -.-> LP
+    S -- 116 train articles --> L[llm_label.py<br/>NER training data]
+    LLM[Opus 5.5, Sonnet 5.5,<br/>GPT-6.1 Sol, Gemini 4 Hydrogen]:::ext -.-> L
     L --> N[NER fine-tuning<br/>XLM-R / BERTić]
     PT[pretrained XLM-R, BERTić]:::ext -.-> N
+    P --> B[baseline.py<br/>regex + capitalised words]
+    P --> N
     B --> CMP[normalize.py + compare.py<br/>correct / changed / added]
     N --> CMP
     CMP --> E[evaluate.py<br/>P/R/F1 per type, channel, language]
     T --> E
-    class F,C,S,G,I,T,B,L,N,CMP,E own
+    class F,C,S,G,I,P,LP,L,CMP,E own
+    class H,T,B,N todo
     classDef own fill:#d4edda,stroke:#2e7d32,color:#000
+    classDef todo fill:#d4edda,stroke:#2e7d32,color:#000,stroke-dasharray:5 5
     classDef ext fill:#eeeeee,stroke:#757575,color:#000
 ```
 
-NER fine-tuning is the main method and is not built yet. Test set v1 (60 posts) is pre-labelled by Gemini 3.8 Flash and corrected by Claude with decisions D1-D4 from `docs/labelling_rules.md`; the team has not checked it by hand yet, so first results are provisional.
+All models are called through `src/ai.py`, the only file that knows about the API.
 
-Stages, owners and status are in `docs/pipeline.md`.
+**Status (17.12.2026):** the posts are generated and the 102 test posts are picked. `label_posts.py` is tested on 6 posts but not yet run on all of them. `build_test_set.py`, `baseline.py` and NER fine-tuning, the main method, are still to do. `data/processed/test_set.jsonl` and the files in `results/predictions/` and `results/evaluation/` come from the first version (60 older posts) and will be replaced.
+
+Stages and owners are in `docs/pipeline.md`.
 
 ## Data
 
-Article text and generated posts are not committed, because IBU's terms forbid redistribution. The only exception is the hand-labelled test set. Rebuild everything from the repo root:
+Article text and generated posts are not committed, because IBU's terms forbid redistribution. The test set and the NER labels, which contain only the facts and not the full texts, are committed. Rebuild everything from the repo root:
 
 ```bash
 python src/fetch_articles.py   # data/raw/articles_<date>.json, 166 articles
@@ -57,33 +65,45 @@ python src/split.py            # data/split.json, 70/15/15 by article, seed 42
 python src/analyze.py          # results/figures/
 ```
 
+## API key
+
+The scripts that use a model need a key for Haris's API. Put it in a gitignored `.env` file in the repo root: `AI_KEY=sk-hr-...`.
+
 ## Posts and test set
 
-`generate_posts.py` and `llm_label.py` call Haris's API. Put the key in a gitignored `.env` file in the repo root: `AI_KEY=sk-hr-...`.
+Download `posts.jsonl` and `posts_injected.jsonl` from the team Drive into `data/processed/`. Only run the first two scripts to make new ones: they cost API usage and replace the old files.
 
 ```bash
-python src/generate_posts.py        # test split: 25 articles x 3 channels x 2 languages x 3 variants
-python src/generate_posts.py train  # train split, gemini with the fact rule only
-python src/inject_errors.py         # one changed fact in a third of the clean test posts
-python src/make_test_tasks.py       # 60 posts, 20 per annotator, in data/processed/test_tasks/
-python src/prefill_test_set.py      # pre-filled check sheets in data/processed/test_check/
+python src/generate_posts.py    # 25 test articles x 3 channels x 2 languages x 2 prompts = 300 posts
+python src/inject_errors.py     # puts one wrong fact into 50 of the fact-rule posts
+python src/pick_test_posts.py   # data/processed/test_posts.jsonl, 102 posts, no API
+python src/label_posts.py       # data/processed/test_sheet.csv, one row per fact
 ```
 
-The 3 test variants are Gemini 3.8 Flash with the fact rule (the real setup), Gemini without the rule (to measure the prompt's effect) and Ministral 8B without the rule (more errors). `generate_posts.py` continues where it stopped if it is run again.
+- **Prompts:** `fact_rule` tells the model to keep every fact exactly as in the article, `no_rule` does not. Comparing them shows whether the instruction helps.
+- **Injected errors:** Haiku picks one fact and a wrong replacement, and the script swaps it in the text. The requested fact type rotates, so the errors are not mostly dates.
+- **Test posts:** 36 posts with the fact rule, 36 without and 30 with an injected error, the same number from every channel and language. Posts with injected errors are left out when we measure how often the model changes facts.
 
-`prefill_test_set.py` uses Gemini 3.8 Flash, which is not one of the NER training labellers, to list every fact in each post with its type, label and matching article fact. Each of us then checks our own sheet, `data/processed/test_check/<name>.csv`, one row per fact, following `docs/labelling_rules.md`:
+`label_posts.py` asks Claude Opus 5.5 to mark every fact as `correct`, `changed` or `added`. It stops if the sheet already exists, so a checked sheet is never overwritten. Then we check the sheet by hand, following `docs/labelling_rules.md`:
 
-1. Fix a wrong `type` or `label` (`correct`, `changed`, `added`), or delete a row that is not a fact.
-2. Read the post and add a row for every fact the model missed (`post_id`, `fact` copied exactly from the post, `type`, `label`).
-3. Check every `correct` label against the article: the pre-labeller missed 5 of the 15 injected errors.
+1. Fix a wrong `type` or `label`, or delete a row that is not a fact.
+2. Read the post and add a row for every fact the model missed, with the same `n` and the fact copied exactly from the post.
+3. Check every `correct` label against the article.
+
+## NER training data
 
 ```bash
-python src/build_test_set.py   # data/processed/test_set.jsonl (committed)
-python src/baseline.py         # results/predictions/baseline.jsonl
-python src/evaluate.py         # results/evaluation/metrics.csv, rates.csv, errors.csv
+python src/llm_label.py                            # label the 116 train articles with every model in MODELS
+python src/llm_label.py google/gemini-4-hydrogen   # or with one model
 ```
 
-## LLM labelling
+Labels are saved per model in `data/processed/llm_labels/`. Run it again after a stop or a failed call and it continues with the articles that are missing. Opus 5.5, Sonnet 5.5 and GPT-6.1 Sol are finished and committed; Gemini 4 Hydrogen has 82 of 116 articles and is not committed yet.
 
-Put Haris's API key in a gitignored `.env` file in the repo root (`AI_KEY=sk-hr-...`), then run `python src/llm_label.py` to label the train-split articles with every model in `MODELS`, or `python src/llm_label.py <model>` for one model.
-Labels are saved per model in `data/processed/llm_labels/`; if the quota runs out, run it again later and it continues where it stopped.
+## Evaluation
+
+```bash
+python src/evaluate.py   # results/evaluation/metrics.csv, rates.csv, errors.csv
+pytest                   # tests for normalisation, comparison and evaluation
+```
+
+`evaluate.py` compares every file in `results/predictions/` with `data/processed/test_set.jsonl`.
