@@ -1,6 +1,6 @@
 # Pipeline
 
-Draft · 22.11.2026 · Abdurrahman
+Draft · 22.11.2026 · Abdurrahman, updated 17.12.2026 by Haris
 
 How an IBU article becomes a score. Solid boxes are written; dashed boxes are still to do.
 
@@ -16,9 +16,11 @@ flowchart TD
     llmlabel[llm_label.py<br/>LLM labels on train]
     finetune[NER fine-tuning]
 
-    generate[post generation<br/>channels × EN/BS × models × prompts<br/>+ injected errors]
-    testset[hand-labelled test set<br/>test articles and their posts]
-    baseline[baseline<br/>regex / spaCy / CLASSLA]
+    generate[generate_posts.py + inject_errors.py<br/>channels × EN/BS × 2 prompts<br/>+ injected errors]
+    pick[pick_test_posts.py<br/>102 posts]
+    label[label_posts.py<br/>Opus 5.5 labels every fact]
+    testset[team check + build_test_set.py<br/>test set]
+    baseline[baseline.py<br/>regex + capitalised words]
     predict[predictions<br/>one file per method]
 
     normalize[normalize.py<br/>comparable values]
@@ -30,10 +32,10 @@ flowchart TD
     clean --> analyze
     split -- train --> llmlabel
     rules --> llmlabel --> finetune
-    rules --> testset
-    split -- test --> generate --> testset
-    generate --> baseline
-    generate --> finetune
+    rules --> label
+    split -- test --> generate --> pick --> label --> testset
+    pick --> baseline
+    pick --> finetune
     baseline --> predict
     finetune --> predict
     predict --> normalize --> compare --> evaluate
@@ -41,7 +43,7 @@ flowchart TD
     evaluate --> errors
 
     classDef todo stroke-dasharray: 5 5
-    class generate,testset,baseline,predict,finetune,errors todo
+    class testset,baseline,predict,finetune,errors todo
 ```
 
 ## Stages and owners
@@ -50,11 +52,12 @@ flowchart TD
 | --- | --- | --- | --- |
 | Data: fetch, clean, split, analysis | `src/fetch_articles.py`, `src/clean.py`, `src/split.py`, `src/analyze.py` | Haris | Done |
 | Annotation schema | `docs/labelling_rules.md` | Fadil | v0.2 draft, 3 open questions |
-| LLM labels for NER training | `src/llm_label.py` | Fadil | Run on the train split by Haris (22.11); the Gemini file is empty |
+| LLM labels for NER training | `src/llm_label.py` | Fadil | Opus 5.5, Sonnet 5.5 and GPT-6.1 Sol done (116 articles each); Gemini 4 Hydrogen at 82 of 116. Uses `src/ai.py` since 17.12 |
 | NER fine-tuning | | Fadil | To do |
-| Post generation and injected errors | `src/generate_posts.py`, `src/inject_errors.py` | Haris, written by Fadil | Written 22.11, tested with a fake API, not run yet |
-| Test set | `src/make_test_tasks.py`, `src/prefill_test_set.py`, `src/build_test_set.py` → `data/processed/test_set.jsonl` | Haris, labelled by all | v1: 60 posts, pre-labelled by Gemini and corrected by Claude 22.11; team check to do |
-| Baseline | `src/baseline.py` | Haris, written by Fadil | Written 22.11, not run on real posts |
+| API calls | `src/ai.py` | Haris | Done, used by every script that calls a model |
+| Post generation and injected errors | `src/generate_posts.py`, `src/inject_errors.py` | Haris | Done: 300 posts and 50 with one injected error, by Claude Haiku 5.5 |
+| Test set | `src/pick_test_posts.py`, `src/label_posts.py`, `src/build_test_set.py` → `data/processed/test_set.jsonl` | Haris, checked by all | 102 posts picked; labelling tested on 6 posts, full run planned for 19–20.12; team check and `build_test_set.py` to do. The committed file is still v1 (60 older posts) |
+| Baseline | `src/baseline.py` | Haris | To do; the first version was removed and is being rewritten |
 | Normalisation, comparison, evaluation | `src/normalize.py`, `src/compare.py`, `src/evaluate.py` | Abdurrahman | Done, 170 tests |
 | Annotation, cross-review, error analysis | | All | To do |
 
@@ -62,5 +65,5 @@ flowchart TD
 
 - A **fact** is a span `{text, type, start, end}` with one of PERSON, ORG, LOC, DATE, TIME, NUMBER.
 - Each method finds facts in the source article and in the post. `compare.py` labels every post fact as `correct`, `changed` or `added`.
-- `evaluate.py` scores those labels against the test set, where `changed` and `added` are the errors to catch. It also reports how often each model and prompt changes facts, leaving out the posts with injected errors.
+- `evaluate.py` scores those labels against the test set, where `changed` and `added` are the errors to catch. It also reports how often each prompt changes facts, leaving out the posts with injected errors.
 - Most source articles are English. Four are Bosnian, so `compare_facts` takes the source language as an argument.
