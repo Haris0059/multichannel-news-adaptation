@@ -8,7 +8,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
 
 import evaluate
-from compare import compare_facts
+from compare import article_lang, compare_facts
 from name_tables import TRANSLATIONS
 from normalize import normalize, stem_word
 
@@ -725,3 +725,14 @@ def test_missing_prediction_stops_the_run(tmp_path, monkeypatch):
     write_jsonl(tmp_path / "results/predictions/partial.jsonl", PREDICTIONS[:1])
     with pytest.raises(SystemExit, match="no prediction"):
         evaluate.main()
+
+
+@pytest.mark.parametrize(
+    "text, lang",
+    [
+        ("Online pripremna nastava za prijemni ispit i dani otvorenih vrata", "bs"),
+        ("The workshop was held at the university in Sarajevo", "en"),
+    ],
+)
+def test_article_lang(text, lang):
+    assert article_lang(text) == lang
