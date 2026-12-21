@@ -58,7 +58,7 @@ flowchart TD
 | Post generation and injected errors | `src/generate_posts.py`, `src/inject_errors.py` | Haris | Done: 300 posts and 50 with one injected error, by Claude Haiku 5.5 |
 | Test set | `src/pick_test_posts.py`, `src/label_posts.py`, `src/build_test_set.py` → `data/processed/test_set.jsonl` | Haris, checked by all | 102 posts picked; labelling tested on 6 posts, full run planned for 19–20.12; team check and `build_test_set.py` to do. The committed file is still v1 (60 older posts) |
 | Baseline | `src/baseline.py` | Haris | To do; the first version was removed and is being rewritten |
-| Normalisation, comparison, evaluation | `src/normalize.py`, `src/compare.py`, `src/evaluate.py` | Abdurrahman | Done, 170 tests |
+| Normalisation, comparison, evaluation | `src/normalize.py`, `src/name_tables.py`, `src/compare.py`, `src/evaluate.py` | Abdurrahman | Done, 197 tests. Bosnian names matched to English since 21.12; the NER predictions need a rerun |
 | Annotation, cross-review, error analysis | | All | To do |
 
 ## What flows between stages
