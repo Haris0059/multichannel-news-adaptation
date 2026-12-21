@@ -3,3 +3,6 @@ matplotlib
 ruff
 pre-commit
 pytest
+torch
+transformers
+accelerate

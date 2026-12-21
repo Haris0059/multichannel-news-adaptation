@@ -5,3 +5,5 @@ data/processed/*
 # the hand-labelled test set is committed; the LLM labels were added with git add -f
 !data/processed/test_set.jsonl
 __pycache__/
+# trained models are too big for git
+models/
