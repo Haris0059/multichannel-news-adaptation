@@ -1,6 +1,8 @@
 import re
 from decimal import Decimal
 
+from name_tables import ALIASES, TRANSLATIONS
+
 FOLD = str.maketrans("čćšžđ", "ccszd")
 
 MONTH_FORMS = {
@@ -79,32 +81,10 @@ NUMBER_CONNECTORS = {"i", "and", "a"}
 
 CASE_ENDINGS = ("om", "em", "og", "oj", "a", "e", "i", "u", "o")
 
-ORG_ALIASES = {
-    "ibu": [
-        "IBU",
-        "International Burch University",
-        "Internacionalni univerzitet Burch",
-        "Internacionalni Burch univerzitet",
-    ],
-    "unsa": ["UNSA", "University of Sarajevo", "Univerzitet u Sarajevu"],
-    "eu": ["EU", "European Union", "Evropska unija", "Europska unija"],
-}
-
-# Cities need no entry: their Bosnian forms stem to the English name (Sarajevu).
-LOC_ALIASES = {
-    "bih": [
-        "BiH",
-        "BH",
-        "Bosnia and Herzegovina",
-        "Bosnia & Herzegovina",
-        "Bosna i Hercegovina",
-    ],
-    "turkey": ["Turkey", "Türkiye", "Turkiye", "Turska"],
-    "croatia": ["Croatia", "Hrvatska"],
-    "serbia": ["Serbia", "Srbija"],
-    "germany": ["Germany", "Njemačka"],
-    "europe": ["Europe", "Evropa", "Europa"],
-    "balkans": ["Balkans", "Balkan"],
+# Left out of names, so "Faculty of Law" and "Fakultet za pravo" differ only in language.
+NAME_FILLERS = {
+    *("of", "the", "for", "and", "in", "at"),
+    *("i", "u", "za", "na", "o", "s", "sa"),
 }
 
 TIME_PART = re.compile(
@@ -256,39 +236,78 @@ def stem_word(word):
             return word
 
 
+# "IBU’s" and "IBU's" are both IBU, but D'Annunzio keeps its apostrophe.
+def clean_name(text):
+    return re.sub(r"'s\b", "", text.replace("’", "'"))
+
+
 def name_forms(text):
-    exact = " ".join(text.lower().split())
+    exact = " ".join(clean_name(text).lower().split())
     return {"exact": exact, "stem": " ".join(stem_word(w) for w in exact.split())}
 
 
-def alias_ids(table):
-    return {
-        name_forms(alias)["stem"]: alias_id
-        for alias_id, aliases in table.items()
-        for alias in aliases
-    }
+ENGLISH_STEMS = {
+    stem_word(form): [stem_word(word) for word in english.split()]
+    for english, forms in TRANSLATIONS.items()
+    for form in forms.split()
+}
 
 
-ORG_IDS = alias_ids(ORG_ALIASES)
-LOC_IDS = alias_ids(LOC_ALIASES)
+# Names only need the case endings, but translated words also come in the plural
+# (medicinskih) and with k turned into c (biblioteci).
+def english_stems(word):
+    stem = stem_word(word)
+    plural = stem_word(re.sub(r"(?:ih|im|ima|ama)$", "", word))
+    for form in (stem, plural, re.sub(r"c$", "k", stem)):
+        if form in ENGLISH_STEMS:
+            return ENGLISH_STEMS[form]
+    return [stem]
 
 
-def normalize_org(text):
-    return normalize_alias(text, ORG_IDS)
-
-
-def normalize_loc(text):
-    return normalize_alias(text, LOC_IDS)
-
-
-# A case ending after an abbreviation is hyphenated (IBU-a, BiH-u).
-def normalize_alias(text, ids):
+def name_stems(text):
+    """Pair each word of an organisation or place name with its English stems."""
+    # a case ending after an abbreviation is hyphenated (IBU-a, BiH-u)
     text = re.sub(
-        r"\b([A-ZČĆŠŽĐ][A-Za-zČĆŠŽĐčćšžđ]*[A-ZČĆŠŽĐ])-[a-zčćšžđ]+\b", r"\1", text
+        r"\b([A-ZČĆŠŽĐ][A-Za-zČĆŠŽĐčćšžđ]*[A-ZČĆŠŽĐ])-[a-zčćšžđ]+\b",
+        r"\1",
+        clean_name(text),
     )
-    forms = name_forms(text)
-    alias_id = ids.get(forms["stem"])
-    return {"exact": alias_id, "stem": alias_id} if alias_id else forms
+    words = re.findall(r"\w+(?:['.]\w+)*", text.lower())
+    kept = [w for w in words if w not in NAME_FILLERS] or words
+    return [(word, english_stems(word)) for word in kept]
+
+
+def all_stems(words):
+    return {stem for _, stems in words for stem in stems}
+
+
+ALIAS_STEMS = [
+    (all_stems(name_stems(alias)), alias_id)
+    for alias_id, aliases in ALIASES.items()
+    for alias in aliases
+]
+
+
+# An alias counts inside a longer name (IBU Library), but only as adjacent words:
+# the University of East Sarajevo is not the University of Sarajevo.
+def replace_aliases(words):
+    for alias, alias_id in ALIAS_STEMS:
+        for i in range(len(words) - len(alias) + 1):
+            end = i + len(alias)
+            if all_stems(words[i:end]) == alias:
+                words = [*words[:i], (alias_id, [alias_id]), *words[end:]]
+                break
+    return words
+
+
+# Word order is dropped because it changes in translation: Sarajevo Canton is
+# Kanton Sarajevo.
+def normalize_name(text):
+    words = replace_aliases(name_stems(text))
+    return {
+        "exact": " ".join(sorted({word for word, _ in words})),
+        "stem": " ".join(sorted(all_stems(words))),
+    }
 
 
 def parse_time_part(text):
@@ -334,10 +353,8 @@ def normalize(text, fact_type, lang):
         return normalize_number(text, lang)
     if fact_type == "PERSON":
         return name_forms(text)
-    if fact_type == "ORG":
-        return normalize_org(text)
-    if fact_type == "LOC":
-        return normalize_loc(text)
+    if fact_type in ("ORG", "LOC"):
+        return normalize_name(text)
     if fact_type == "TIME":
         return normalize_time(text)
     raise ValueError(f"unknown fact type: {fact_type}")

@@ -9,7 +9,8 @@ sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
 
 import evaluate
 from compare import compare_facts
-from normalize import normalize
+from name_tables import TRANSLATIONS
+from normalize import normalize, stem_word
 
 
 def one(y, m, d):
@@ -155,6 +156,21 @@ SAME_ORG = [
     ("EU", "EU-a"),
     ("International Burch University", "Internacionalnog univerziteta Burch"),
     ("IBU Faculty of Economics", "IBU faculty of economics"),
+    ("IBU", "Međunarodnom univerzitetu Burch"),
+    ("IBU", "IBU’s"),
+    ("International Burch University Library", "IBU-ova biblioteka"),
+    ("Department of Electrical Engineering", "Odsjeku za elektrotehniku"),
+    ("Faculty of Medical Sciences", "Fakultetom medicinskih nauka"),
+    ("University Library", "Univerzitetskoj biblioteci"),
+    ("Embassy of Japan", "Ambasada Japana"),
+]
+
+DIFFERENT_ORG = [
+    ("Department of Architecture", "Odsjek za genetiku"),
+    ("University of Sarajevo", "Univerzitet u Mostaru"),
+    ("International Burch University", "University of Sarajevo"),
+    ("Embassy of France", "Ambasada Poljske"),
+    ("Univorsity of Mostar", "University of Mostar"),
 ]
 
 SAME_LOC = [
@@ -168,6 +184,14 @@ SAME_LOC = [
     ("Germany", "Njemačkoj"),
     ("Croatia", "Hrvatskoj"),
     ("Balkans", "Balkanu"),
+    ("France", "Francuskoj"),
+    ("Belgium", "Belgije"),
+    ("Sarajevo Canton", "Kantona Sarajevo"),
+    ("Western Balkans", "Zapadnom Balkanu"),
+    ("UK", "Ujedinjenog Kraljevstva"),
+    ("United States", "SAD-u"),
+    ("Montenegro", "Crnoj Gori"),
+    ("Czech Republic", "Češkoj"),
 ]
 
 DIFFERENT_LOC = [
@@ -175,6 +199,9 @@ DIFFERENT_LOC = [
     ("Serbia", "Hrvatska"),
     ("Turkey", "Turkmenistan"),
     ("Bosna", "Bosna i Hercegovina"),
+    ("Slovakia", "Slovenija"),
+    ("Latvia", "Litvanija"),
+    ("Austria", "Australija"),
 ]
 
 
@@ -210,6 +237,19 @@ def test_male_and_female_name():
 @pytest.mark.parametrize("a, b", SAME_ORG)
 def test_org_aliases(a, b):
     assert normalize(a, "ORG", "bs")["stem"] == normalize(b, "ORG", "bs")["stem"]
+
+
+@pytest.mark.parametrize("a, b", DIFFERENT_ORG)
+def test_different_orgs(a, b):
+    assert normalize(a, "ORG", "bs")["stem"] != normalize(b, "ORG", "bs")["stem"]
+
+
+# Two different English words sharing a stem would hide a changed fact.
+def test_translations_do_not_collide():
+    stems = {}
+    for english, forms in TRANSLATIONS.items():
+        for form in forms.split():
+            assert stems.setdefault(stem_word(form), english) == english, form
 
 
 def loc_stem(text):
@@ -453,6 +493,30 @@ COMPARE_CASES = [
         ["added"],
     ),
     ("empty post", ARTICLE, [], "bs", []),
+    (
+        "similar university names",
+        facts(
+            ("University of East Sarajevo", "ORG"),
+            ("International University of Sarajevo", "ORG"),
+        ),
+        facts(("University of Sarajevo", "ORG")),
+        "en",
+        ["added"],
+    ),
+    (
+        "translated names",
+        facts(("Department of Architecture", "ORG"), ("Poland", "LOC")),
+        facts(("Odsjeka za arhitekturu", "ORG"), ("Mađarskoj", "LOC")),
+        "bs",
+        ["correct", "added"],
+    ),
+    (
+        "curly apostrophe",
+        facts(("IBU’s Department of Architecture", "ORG")),
+        facts(("IBU's Department of Architecture", "ORG")),
+        "en",
+        ["correct"],
+    ),
     ("empty source", [], facts(("IBU", "ORG")), "bs", ["added"]),
 ]
 
