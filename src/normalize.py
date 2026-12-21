@@ -304,6 +304,8 @@ def replace_aliases(words):
 # Kanton Sarajevo.
 def normalize_name(text):
     words = replace_aliases(name_stems(text))
+    if not words:  # only symbols, nothing to compare
+        return None
     return {
         "exact": " ".join(sorted({word for word, _ in words})),
         "stem": " ".join(sorted(all_stems(words))),

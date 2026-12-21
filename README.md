@@ -32,7 +32,7 @@ flowchart LR
     P --> LP[label_posts.py<br/>correct / changed / added] --> H[team check] --> T[build_test_set.py]
     OPUS[Claude Opus 5.5]:::ext -.-> LP
     S -- 116 train articles --> L[llm_label.py<br/>NER training data]
-    LLM[Opus 5.5, Sonnet 5.5,<br/>GPT-6.1 Sol, Gemini 4 Hydrogen]:::ext -.-> L
+    LLM[7 LLMs:<br/>Claude, GPT and Gemini]:::ext -.-> L
     L --> N[NER fine-tuning<br/>XLM-R / BERTić]
     PT[pretrained XLM-R, BERTić]:::ext -.-> N
     P --> B[baseline.py<br/>regex + capitalised words]
@@ -41,8 +41,8 @@ flowchart LR
     N --> CMP
     CMP --> E[evaluate.py<br/>P/R/F1 per type, channel, language]
     T --> E
-    class F,C,S,G,I,P,LP,L,CMP,E own
-    class H,T,B,N todo
+    class F,C,S,G,I,P,LP,L,CMP,E,T,B,N own
+    class H todo
     classDef own fill:#d4edda,stroke:#2e7d32,color:#000
     classDef todo fill:#d4edda,stroke:#2e7d32,color:#000,stroke-dasharray:5 5
     classDef ext fill:#eeeeee,stroke:#757575,color:#000
@@ -50,7 +50,7 @@ flowchart LR
 
 All models are called through `src/ai.py`, the only file that knows about the API.
 
-**Status (17.12.2026):** the posts are generated and the 102 test posts are picked. `label_posts.py` is tested on 6 posts but not yet run on all of them. `build_test_set.py`, `baseline.py` and NER fine-tuning, the main method, are still to do. `data/processed/test_set.jsonl` and the files in `results/predictions/` and `results/evaluation/` come from the first version (60 older posts) and will be replaced.
+**Status (22.12.2026):** every script is written and has run. The team check of the 102 test posts is still to do, so `data/processed/test_set.jsonl` and `results/evaluation/` are still the old version (60 older posts). The files in `results/predictions/` are new.
 
 Stages and owners are in `docs/pipeline.md`.
 
@@ -97,7 +97,13 @@ python src/llm_label.py                            # label the 116 train article
 python src/llm_label.py google/gemini-4-hydrogen   # or with one model
 ```
 
-Labels are saved per model in `data/processed/llm_labels/`. Run it again after a stop or a failed call and it continues with the articles that are missing. Opus 5.5, Sonnet 5.5 and GPT-6.1 Sol are finished and committed; Gemini 4 Hydrogen has 82 of 116 articles and is not committed yet.
+Labels are saved per model in `data/processed/llm_labels/`. Run it again after a stop or a failed call and it continues with the articles that are missing. Seven models have labelled all 116 train articles: Opus 5.5, Sonnet 5.6, Gemini 4 Hydrogen, Gemini 4 Neon, Gemini Helium, GPT-6.1 Sol and GPT-6.3 Astra. The Sonnet 5.5 file is from the first version and is not used.
+
+```bash
+python src/ner_data.py             # keep the facts that at least 4 of the 7 models agree on
+python src/ner_train.py xlmr       # or bertic
+python src/ner_predict.py xlmr     # or bertic
+```
 
 ## Evaluation
 
