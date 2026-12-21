@@ -4,7 +4,7 @@ from pathlib import Path
 
 from transformers import pipeline
 
-from compare import compare_facts
+from compare import article_lang, compare_facts
 
 ARTICLES_PATH = Path("data/processed/cleaned.jsonl")
 POSTS_PATHS = [
@@ -41,12 +41,6 @@ def extract(ner, text):
                 )
         offset += len(paragraph) + 1
     return facts
-
-
-def article_lang(text):
-    # a handful of the source articles are in Bosnian
-    words = text.lower().split()
-    return "bs" if words.count("je") > words.count("the") else "en"
 
 
 def main():

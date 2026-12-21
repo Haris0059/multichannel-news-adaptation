@@ -90,6 +90,13 @@ def labelled(post, label, source=None):
     return {**post, "label": label, "source": source["text"] if source else None}
 
 
+def article_lang(text):
+    # short Bosnian articles can have no "je", so count a few common words
+    words = text.lower().split()
+    bosnian = sum(words.count(w) for w in ("je", "i", "u", "za"))
+    return "bs" if bosnian > words.count("the") else "en"
+
+
 # Most IBU articles are English, but a few are Bosnian. Inflection is only a change
 # when both sides are English; any Bosnian side compares stems.
 def compare_facts(source_facts, post_facts, post_lang, source_lang="en"):
