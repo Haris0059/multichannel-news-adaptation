@@ -44,9 +44,10 @@ def extract(ner, text):
 
 
 def article_lang(text):
-    # a handful of the source articles are in Bosnian
+    # a handful of the source articles are in Bosnian; short ones can have no "je"
     words = text.lower().split()
-    return "bs" if words.count("je") > words.count("the") else "en"
+    bosnian = sum(words.count(w) for w in ("je", "i", "u", "za"))
+    return "bs" if bosnian > words.count("the") else "en"
 
 
 def main():
