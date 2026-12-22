@@ -43,7 +43,7 @@ flowchart TD
     evaluate --> errors
 
     classDef todo stroke-dasharray: 5 5
-    class testset,baseline,predict,finetune,errors todo
+    class testset,errors todo
 ```
 
 ## Stages and owners
@@ -52,12 +52,12 @@ flowchart TD
 | --- | --- | --- | --- |
 | Data: fetch, clean, split, analysis | `src/fetch_articles.py`, `src/clean.py`, `src/split.py`, `src/analyze.py` | Haris | Done |
 | Annotation schema | `docs/labelling_rules.md` | Fadil | v0.2 draft, 3 open questions |
-| LLM labels for NER training | `src/llm_label.py` | Fadil | Opus 5.5, Sonnet 5.5 and GPT-6.1 Sol done (116 articles each); Gemini 4 Hydrogen at 82 of 116. Uses `src/ai.py` since 17.12 |
-| NER fine-tuning | | Fadil | To do |
+| LLM labels for NER training | `src/llm_label.py` | Fadil, Haris | Done: 7 models, 116 articles each |
+| NER fine-tuning | `src/ner_data.py`, `src/ner_train.py`, `src/ner_predict.py` | Fadil | Done: XLM-R and BERTić, trained on facts that at least 4 of 7 models agree on |
 | API calls | `src/ai.py` | Haris | Done, used by every script that calls a model |
 | Post generation and injected errors | `src/generate_posts.py`, `src/inject_errors.py` | Haris | Done: 300 posts and 50 with one injected error, by Claude Haiku 5.5 |
-| Test set | `src/pick_test_posts.py`, `src/label_posts.py`, `src/build_test_set.py` → `data/processed/test_set.jsonl` | Haris, checked by all | 102 posts picked; labelling tested on 6 posts, full run planned for 19–20.12; team check and `build_test_set.py` to do. The committed file is still v1 (60 older posts) |
-| Baseline | `src/baseline.py` | Haris | To do; the first version was removed and is being rewritten |
+| Test set | `src/pick_test_posts.py`, `src/label_posts.py`, `src/build_test_set.py` → `data/processed/test_set.jsonl` | Haris, checked by all | 102 posts picked; labelled by Opus 5.5 on 21.12; team check to do. The committed file is still v1 (60 older posts) |
+| Baseline | `src/baseline.py` | Haris | Done |
 | Normalisation, comparison, evaluation | `src/normalize.py`, `src/name_tables.py`, `src/compare.py`, `src/evaluate.py` | Abdurrahman | Done, 197 tests. Bosnian names matched to English since 21.12; the NER predictions need a rerun |
 | Annotation, cross-review, error analysis | | All | To do |
 

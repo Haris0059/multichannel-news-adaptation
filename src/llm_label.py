@@ -10,9 +10,12 @@ from ai import ask, read_api_key
 
 MODELS = [
     "anthropic/claude-opus-5-5",
-    "anthropic/claude-sonnet-5-5",
+    "anthropic/claude-sonnet-5-6",
     "google/gemini-4-hydrogen",
+    "google/gemini-4-neon",
+    "google/gemini-helium",
     "openai/gpt-6.1-sol",
+    "openai/gpt-6.3-astra",
 ]
 # sent as reasoning_effort; medium is the highest level every model accepts
 EFFORT = "medium"

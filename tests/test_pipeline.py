@@ -736,3 +736,9 @@ def test_missing_prediction_stops_the_run(tmp_path, monkeypatch):
 )
 def test_article_lang(text, lang):
     assert article_lang(text) == lang
+
+
+def test_name_with_only_symbols():
+    source = facts(("IBU", "ORG"), ("&", "ORG"))
+    results = compare_facts(source, facts(("“", "ORG"), ("IBU", "ORG")), "en")
+    assert [r["label"] for r in results] == ["added", "correct"]

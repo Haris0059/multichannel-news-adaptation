@@ -3,17 +3,17 @@ import re
 from collections import Counter
 from pathlib import Path
 
+from llm_label import MODELS, model_path
+
 ARTICLES_PATH = Path("data/processed/cleaned.jsonl")
-LABELS_DIR = Path("data/processed/llm_labels")
 OUT_PATH = Path("data/processed/ner_train.jsonl")
-MIN_VOTES = 2
 
 
 def agreed_spans():
-    """Facts that at least MIN_VOTES models marked at the same place with the same type."""
+    """Facts that most models marked at the same place with the same type."""
     votes = Counter()
-    for path in LABELS_DIR.glob("*.jsonl"):
-        with path.open("r", encoding="utf-8") as f:
+    for model in MODELS:
+        with model_path(model).open("r", encoding="utf-8") as f:
             for line in f:
                 record = json.loads(line)
                 for s in record["spans"]:
@@ -21,7 +21,7 @@ def agreed_spans():
 
     spans = {}
     for (slug, start, end, fact_type), n in votes.items():
-        if n >= MIN_VOTES:
+        if n > len(MODELS) / 2:  # at least 4 of 7
             spans.setdefault(slug, []).append((start, end, fact_type))
     return spans
 
