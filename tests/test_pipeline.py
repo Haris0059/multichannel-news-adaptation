@@ -7,7 +7,11 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
 
+import baseline
+import build_test_set
 import evaluate
+import inject_errors
+import label_posts
 from compare import article_lang, compare_facts
 from name_tables import TRANSLATIONS
 from normalize import normalize, stem_word
@@ -205,8 +209,8 @@ DIFFERENT_LOC = [
 ]
 
 
-def stem(text):
-    return normalize(text, "PERSON", "bs")["stem"]
+def stem(text, fact_type="PERSON"):
+    return normalize(text, fact_type, "bs")["stem"]
 
 
 @pytest.mark.parametrize("text, fact_type, lang, expected", NORMALIZE_CASES)
@@ -252,18 +256,14 @@ def test_translations_do_not_collide():
             assert stems.setdefault(stem_word(form), english) == english, form
 
 
-def loc_stem(text):
-    return normalize(text, "LOC", "bs")["stem"]
-
-
 @pytest.mark.parametrize("a, b", SAME_LOC)
 def test_loc_aliases(a, b):
-    assert loc_stem(a) == loc_stem(b)
+    assert stem(a, "LOC") == stem(b, "LOC")
 
 
 @pytest.mark.parametrize("a, b", DIFFERENT_LOC)
 def test_different_places(a, b):
-    assert loc_stem(a) != loc_stem(b)
+    assert stem(a, "LOC") != stem(b, "LOC")
 
 
 def facts(*items):
@@ -742,3 +742,71 @@ def test_name_with_only_symbols():
     source = facts(("IBU", "ORG"), ("&", "ORG"))
     results = compare_facts(source, facts(("“", "ORG"), ("IBU", "ORG")), "en")
     assert [r["label"] for r in results] == ["added", "correct"]
+
+
+def test_baseline_numeric_dates():
+    found = baseline.extract(
+        "Od 21.03.2024. do 18.04. u 17.30, 1,500,000 KM i 3.5 boda"
+    )
+    assert [(f["text"], f["type"]) for f in found] == [
+        ("21.03.2024", "DATE"),
+        ("18.04.", "DATE"),
+        ("17.30", "NUMBER"),
+        ("1,500,000", "NUMBER"),
+        ("3.5", "NUMBER"),
+    ]
+
+
+@pytest.mark.parametrize(
+    "reply, text",
+    [
+        ('{"old": "20", "new": "30"}', "In 2026, 30 came"),
+        ('{"old": "202", "new": "30"}', None),
+        ('{"old": "", "new": "30"}', None),
+        ('{"from": "20"}', None),
+        ("[]", None),
+        ("sorry", None),
+    ],
+)
+def test_inject(monkeypatch, reply, text):
+    monkeypatch.setattr(inject_errors, "ask", lambda *args: reply)
+    result = inject_errors.inject({"id": "p", "text": "In 2026, 20 came"}, "number")
+    assert (result and result["text"]) == text
+
+
+def test_label_posts_continues_after_a_stop(tmp_path, monkeypatch):
+    fact = '[{"text": "IBU", "type": "ORG", "label": "correct"}]'
+    replies = iter([fact, "sorry", fact])
+    posts = [{"slug": "a", "text": "IBU"}] * 2
+    out = tmp_path / "sheet.csv"
+    monkeypatch.setattr(label_posts, "OUT_PATH", out)
+    monkeypatch.setattr(label_posts, "read_api_key", lambda: "key")
+    monkeypatch.setattr(label_posts, "read_jsonl", lambda path: posts)
+    monkeypatch.setattr(label_posts, "read_articles", lambda: {"a": "IBU"})
+    monkeypatch.setattr(label_posts, "ask", lambda *args: next(replies))
+
+    with pytest.raises(SystemExit, match="post 2"):
+        label_posts.main()
+    label_posts.main()
+    finished = out.read_bytes()
+    with pytest.raises(SystemExit, match="already finished"):
+        label_posts.main()
+
+    assert out.read_bytes() == finished
+    rows = list(csv.DictReader(out.open(encoding="utf-8-sig", newline="")))
+    assert [(r["n"], r["fact"] or "") for r in rows] == [
+        ("1", ""),
+        ("1", "IBU"),
+        ("2", ""),
+        ("2", "IBU"),
+    ]
+
+
+@pytest.mark.parametrize("n", ["", "1.0", "9"])
+def test_build_test_set_reports_a_wrong_n(tmp_path, monkeypatch, n):
+    sheet = tmp_path / "sheet.csv"
+    sheet.write_text(f"n,fact,type,label\n{n},IBU,ORG,correct\n", encoding="utf-8")
+    monkeypatch.setattr(build_test_set, "SHEET_PATH", sheet)
+    monkeypatch.setattr(build_test_set, "read_jsonl", lambda path: POSTS)
+    with pytest.raises(SystemExit, match="row 2: IBU has n"):
+        build_test_set.main()

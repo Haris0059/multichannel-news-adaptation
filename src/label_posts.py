@@ -1,10 +1,11 @@
 import csv
+import sys
 from pathlib import Path
 
-from ai import ask
-from llm_label import ARTICLES_PATH, RULES_END, RULES_PATH, parse_items
+from ai import ask, read_api_key
+from llm_label import RULES_END, RULES_PATH, parse_items
 from pick_test_posts import OUT_PATH as POSTS_PATH
-from pick_test_posts import read_jsonl
+from pick_test_posts import read_articles, read_jsonl
 
 OUT_PATH = Path("data/processed/test_sheet.csv")
 MODEL = "anthropic/claude-opus-5-5"
@@ -28,39 +29,44 @@ def label_post(post, article, rules):
         {"role": "system", "content": f"{rules}\n\n{LABEL_RULE}"},
         {"role": "user", "content": f"ARTICLE:\n{article}\n\nPOST:\n{post['text']}"},
     ]
-    return parse_items(ask(MODEL, messages)) or []
+    return parse_items(ask(MODEL, messages))
+
+
+def last_post():
+    with OUT_PATH.open("r", encoding="utf-8-sig", newline="") as f:
+        return max((int(row["n"]) for row in csv.DictReader(f)), default=0)
 
 
 def main():
+    read_api_key()  # stops here if the key is missing
+
     posts = read_jsonl(POSTS_PATH)
-    articles = {
-        a["slug"]: f"{a['title']}\n\n{a['content']}" for a in read_jsonl(ARTICLES_PATH)
-    }
+    articles = read_articles()
     rules = RULES_PATH.read_text(encoding="utf-8").split(RULES_END)[0]
 
-    # "x" stops if the sheet already exists, so a checked sheet is never overwritten
-    with OUT_PATH.open("x", encoding="utf-8-sig", newline="") as f:
-        sheet = csv.writer(f)
-        sheet.writerow(["n", "post", "article", "fact", "type", "label", "source"])
+    # a finished sheet is never touched; one from a stopped run continues after its last post
+    done = last_post() if OUT_PATH.exists() else 0
+    if done >= len(posts):
+        sys.exit(f"{OUT_PATH} is already finished")
 
-        for n, post in enumerate(posts, 1):
+    with OUT_PATH.open("a", encoding="utf-8-sig", newline="") as f:
+        sheet = csv.writer(f)
+        if f.tell() == 0:
+            sheet.writerow(["n", "post", "article", "fact", "type", "label", "source"])
+
+        for n, post in enumerate(posts[done:], done + 1):
             article = articles[post["slug"]]
             facts = label_post(post, article, rules)
+            if facts is None:
+                sys.exit(
+                    f"could not read the reply for post {n}, run again to continue"
+                )
 
             # one row with the texts, then one row per fact
-            sheet.writerow([n, post["text"], article])
-            for fact in facts:
-                sheet.writerow(
-                    [
-                        n,
-                        "",
-                        "",
-                        fact["text"],
-                        fact["type"],
-                        fact["label"],
-                        fact["source"],
-                    ]
-                )
+            keys = ("text", "type", "label", "source")
+            rows = [[n, "", "", *(fact.get(k, "") for k in keys)] for fact in facts]
+            sheet.writerows([[n, post["text"], article], *rows])
+            f.flush()
             print(f"{n}/{len(posts)}: {len(facts)} facts")
 
     print(f"saved {OUT_PATH}")

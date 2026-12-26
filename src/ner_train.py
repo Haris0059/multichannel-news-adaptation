@@ -22,7 +22,7 @@ SEED = 42
 def encode(example, tokenizer):
     """Split words into subword tokens; only the first token of each word keeps its tag."""
     enc = tokenizer(
-        example["words"], is_split_into_words=True, truncation=True, max_length=256
+        example["words"], is_split_into_words=True, truncation=True, max_length=512
     )
     labels, previous = [], None
     for word_id in enc.word_ids():
@@ -53,6 +53,7 @@ def main():
         output_dir=str(model_dir),
         num_train_epochs=EPOCHS,
         per_device_train_batch_size=16,
+        gradient_checkpointing=True,  # slower, but long paragraphs fit on a 6 GB GPU
         learning_rate=5e-5,
         seed=SEED,
         save_strategy="no",

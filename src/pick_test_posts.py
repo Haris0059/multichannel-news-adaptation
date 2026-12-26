@@ -2,7 +2,7 @@ import json
 import random
 from pathlib import Path
 
-from generate_posts import CHANNELS, LANGUAGES
+from generate_posts import ARTICLES_PATH, CHANNELS, LANGUAGES
 from generate_posts import OUT_PATH as POSTS_PATH
 from inject_errors import OUT_PATH as INJECTED_PATH
 
@@ -13,6 +13,13 @@ SEED = 42
 def read_jsonl(path):
     with path.open("r", encoding="utf-8") as f:
         return [json.loads(line) for line in f]
+
+
+def read_articles():
+    """Title and content of each article, because a post can take facts from both."""
+    return {
+        a["slug"]: f"{a['title']}\n\n{a['content']}" for a in read_jsonl(ARTICLES_PATH)
+    }
 
 
 def main():

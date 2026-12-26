@@ -4,7 +4,6 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 
 IN_PATH = Path("data/processed/cleaned.jsonl")
-SPLIT_PATH = Path("data/split.json")
 FIG_DIR = Path("results/figures")
 
 
@@ -21,7 +20,6 @@ def plot_articles_per_year(articles):
     plt.xticks(rotation=45)
     plt.tight_layout()
 
-    FIG_DIR.mkdir(parents=True, exist_ok=True)
     plt.savefig(FIG_DIR / "articles_per_year.png")
     plt.close()
 
@@ -35,7 +33,6 @@ def plot_words_per_article(articles):
     plt.title("Distribution of Words per Article")
     plt.tight_layout()
 
-    FIG_DIR.mkdir(parents=True, exist_ok=True)
     plt.savefig(FIG_DIR / "words_per_article.png")
     plt.close()
 
@@ -44,6 +41,7 @@ def main():
     with IN_PATH.open("r", encoding="utf-8") as f:
         articles = [json.loads(line) for line in f]
 
+    FIG_DIR.mkdir(parents=True, exist_ok=True)
     plot_articles_per_year(articles)
     plot_words_per_article(articles)
 
