@@ -1,134 +1,246 @@
 method,id,channel,lang,type,text,gold_label,pred_label,outcome
-baseline,a-new-chapter-for-the-ibu-library__instagram__bs__gemini__fact_rule,instagram,bs,PERSON,Hercegovine,,changed,fp
-baseline,a-new-chapter-for-the-ibu-library__instagram__bs__gemini__fact_rule,instagram,bs,PERSON,Nacionalnom,,changed,fp
-baseline,a-new-chapter-for-the-ibu-library__instagram__bs__gemini__fact_rule,instagram,bs,PERSON,Hercegovine,,changed,fp
-baseline,a-new-chapter-for-the-ibu-library__linkedin__bs__weak__no_rule,linkedin,bs,ORG,IBU Biblioteci,,changed,fp
-baseline,a-new-chapter-for-the-ibu-library__linkedin__bs__weak__no_rule,linkedin,bs,ORG,IBU Biblioteka,,added,fp
-baseline,a-new-chapter-for-the-ibu-library__linkedin__bs__weak__no_rule,linkedin,bs,PERSON,Hercegovine,,changed,fp
-baseline,a-new-chapter-for-the-ibu-library__linkedin__bs__weak__no_rule,linkedin,bs,PERSON,Nacionalnom,,changed,fp
-baseline,a-new-chapter-for-the-ibu-library__linkedin__bs__weak__no_rule,linkedin,bs,ORG,Univerzitetskom,,changed,fp
-baseline,a-new-chapter-for-the-ibu-library__linkedin__bs__weak__no_rule,linkedin,bs,PERSON,BiH,,added,fp
-baseline,academic-preparation-week-2025__instagram__bs__gemini__no_rule,instagram,bs,PERSON,Sedmice,,added,fp
-baseline,academic-preparation-week-2025__linkedin__bs__gemini__fact_rule,linkedin,bs,PERSON,Sedmica,,added,fp
-baseline,academic-preparation-week-2025__linkedin__bs__gemini__fact_rule,linkedin,bs,PERSON,IBU-a,,added,fp
-baseline,article-4__instagram__bs__gemini__fact_rule__inj,instagram,bs,PERSON,Filozofskog,,added,fp
-baseline,article-4__instagram__bs__gemini__fact_rule__inj,instagram,bs,ORG,TPO Fondacija,,changed,fp
-baseline,article-4__instagram__bs__gemini__fact_rule__inj,instagram,bs,PERSON,Britanske,,added,fp
-baseline,article-4__instagram__bs__gemini__fact_rule__inj,instagram,bs,PERSON,Hercegovini,,changed,fp
-baseline,article-4__instagram__bs__weak__no_rule,instagram,bs,PERSON,Na IBU-u,,added,fp
-baseline,article-5__linkedin__bs__gemini__fact_rule__inj,linkedin,bs,PERSON,International Burch Univorsity,,added,fp
-baseline,article-5__linkedin__bs__gemini__fact_rule__inj,linkedin,bs,ORG,International Burch Univorsity,changed,,fn
-baseline,article-8__instagram__en__gemini__fact_rule__inj,instagram,en,PERSON,Charting the Path Forwird,,changed,fp
-baseline,article-8__linkedin__en__weak__no_rule,linkedin,en,PERSON,Advancing Gender Equality,,changed,fp
-baseline,article-8__linkedin__en__weak__no_rule,linkedin,en,PERSON,IBU’s Commitment,,added,fp
-baseline,article-8__linkedin__en__weak__no_rule,linkedin,en,PERSON,Progress,,added,fp
-baseline,article-8__linkedin__en__weak__no_rule,linkedin,en,PERSON,Gender Issues Advisory Board,,changed,fp
-baseline,autumn-erasmus-staff-mobilities-france-spain-and-bulgaria__instagram__bs__gemini__fact_rule,instagram,bs,PERSON,Francuskoj,,changed,fp
-baseline,autumn-erasmus-staff-mobilities-france-spain-and-bulgaria__instagram__bs__gemini__fact_rule,instagram,bs,PERSON,Španiji,,added,fp
-baseline,autumn-erasmus-staff-mobilities-france-spain-and-bulgaria__instagram__bs__gemini__fact_rule,instagram,bs,PERSON,Bugarskoj,,changed,fp
-baseline,autumn-erasmus-staff-mobilities-france-spain-and-bulgaria__instagram__bs__gemini__fact_rule,instagram,bs,NUMBER,23,,changed,fp
-baseline,autumn-erasmus-staff-mobilities-france-spain-and-bulgaria__instagram__bs__gemini__fact_rule,instagram,bs,DATE,27. oktobra,,changed,fp
-baseline,autumn-erasmus-staff-mobilities-france-spain-and-bulgaria__instagram__bs__gemini__fact_rule,instagram,bs,ORG,International Staff Week na University of Valladolid,,added,fp
-baseline,autumn-erasmus-staff-mobilities-france-spain-and-bulgaria__instagram__bs__gemini__fact_rule,instagram,bs,PERSON,U Bugarskoj,,added,fp
-baseline,autumn-erasmus-staff-mobilities-france-spain-and-bulgaria__instagram__bs__gemini__fact_rule,instagram,bs,PERSON,International Staff Week na St,,changed,fp
-baseline,autumn-erasmus-staff-mobilities-france-spain-and-bulgaria__instagram__bs__gemini__fact_rule,instagram,bs,PERSON,Mirdin Zilić,,added,fp
-baseline,autumn-erasmus-staff-mobilities-france-spain-and-bulgaria__instagram__en__gemini__fact_rule__inj,instagram,en,PERSON,Europe,,changed,fp
-baseline,autumn-erasmus-staff-mobilities-france-spain-and-bulgaria__instagram__en__gemini__fact_rule__inj,instagram,en,PERSON,Universety of Valladolid,,added,fp
-baseline,autumn-erasmus-staff-mobilities-france-spain-and-bulgaria__instagram__en__gemini__fact_rule__inj,instagram,en,PERSON,Mirdin Zilić,,added,fp
-baseline,autumn-erasmus-staff-mobilities-france-spain-and-bulgaria__instagram__en__gemini__fact_rule__inj,instagram,en,ORG,Universety of Valladolid,changed,,fn
-baseline,autumn-erasmus-staff-mobilities-france-spain-and-bulgaria__instagram__en__weak__no_rule,instagram,en,ORG,AI,,added,fp
-baseline,autumn-erasmus-staff-mobilities-france-spain-and-bulgaria__linkedin__bs__weak__no_rule,linkedin,bs,PERSON,Autunski Erasmus,,added,fp
-baseline,autumn-erasmus-staff-mobilities-france-spain-and-bulgaria__linkedin__bs__weak__no_rule,linkedin,bs,PERSON,Španija,,added,fp
-baseline,autumn-erasmus-staff-mobilities-france-spain-and-bulgaria__linkedin__bs__weak__no_rule,linkedin,bs,PERSON,Bugarska,,changed,fp
-baseline,autumn-erasmus-staff-mobilities-france-spain-and-bulgaria__linkedin__bs__weak__no_rule,linkedin,bs,NUMBER,23,,changed,fp
-baseline,autumn-erasmus-staff-mobilities-france-spain-and-bulgaria__linkedin__bs__weak__no_rule,linkedin,bs,DATE,27. oktobra,,changed,fp
-baseline,autumn-erasmus-staff-mobilities-france-spain-and-bulgaria__linkedin__bs__weak__no_rule,linkedin,bs,PERSON,Odjela,,added,fp
-baseline,autumn-erasmus-staff-mobilities-france-spain-and-bulgaria__linkedin__bs__weak__no_rule,linkedin,bs,PERSON,Katolički,,added,fp
-baseline,autumn-erasmus-staff-mobilities-france-spain-and-bulgaria__linkedin__bs__weak__no_rule,linkedin,bs,PERSON,Lilleu,,added,fp
-baseline,autumn-erasmus-staff-mobilities-france-spain-and-bulgaria__linkedin__bs__weak__no_rule,linkedin,bs,PERSON,Koordinatorica Erasmus,,added,fp
-baseline,autumn-erasmus-staff-mobilities-france-spain-and-bulgaria__linkedin__bs__weak__no_rule,linkedin,bs,NUMBER,9,,added,fp
-baseline,autumn-erasmus-staff-mobilities-france-spain-and-bulgaria__linkedin__bs__weak__no_rule,linkedin,bs,ORG,Univerziteta u Valladolidu,,changed,fp
-baseline,autumn-erasmus-staff-mobilities-france-spain-and-bulgaria__linkedin__bs__weak__no_rule,linkedin,bs,PERSON,Međunarodnom,,added,fp
-baseline,autumn-erasmus-staff-mobilities-france-spain-and-bulgaria__linkedin__bs__weak__no_rule,linkedin,bs,ORG,Univerziteta Sv,,added,fp
-baseline,autumn-erasmus-staff-mobilities-france-spain-and-bulgaria__linkedin__bs__weak__no_rule,linkedin,bs,PERSON,Metoda u Velikom Tarnovu,,added,fp
-baseline,bridging-the-gap-career-day-2026-__instagram__bs__gemini__no_rule,instagram,bs,PERSON,Career Day na Burch,,changed,fp
-baseline,fourth-kreativ-fest-ibu__instagram__bs__gemini__no_rule,instagram,bs,PERSON,Kreativ Festa na Burch,,changed,fp
-baseline,freshers-orientation-day-re__website__bs__gemini__no_rule,website,bs,ORG,Na International Burch University,,added,fp
-baseline,freshers-orientation-day-re__website__bs__gemini__no_rule,website,bs,PERSON,Dan,,changed,fp
-baseline,future-leaders-summit-2024__instagram__bs__gemini__fact_rule__inj,instagram,bs,DATE,2023,,changed,fp
-baseline,future-leaders-summit-2024__instagram__bs__weak__no_rule,instagram,bs,PERSON,IBU-u,,added,fp
-baseline,future-leaders-summit-2024__instagram__en__gemini__no_rule,instagram,en,PERSON,Day,,added,fp
-baseline,future-leaders-summit-2024__instagram__en__gemini__no_rule,instagram,en,NUMBER,2,,changed,fp
-baseline,future-leaders-summit-2024__instagram__en__weak__no_rule,instagram,en,NUMBER,2,,changed,fp
-baseline,future-leaders-summit-2024__linkedin__bs__gemini__fact_rule,linkedin,bs,PERSON,Hercegovini,,changed,fp
-baseline,gender-equality-in-bosnia-s-construction-industry__linkedin__bs__gemini__no_rule,linkedin,bs,PERSON,Na Internacionalnom Burch,,added,fp
-baseline,gender-equality-in-bosnia-s-construction-industry__linkedin__bs__gemini__no_rule,linkedin,bs,PERSON,Hercegovini,,changed,fp
-baseline,gender-equality-in-bosnia-s-construction-industry__linkedin__bs__gemini__no_rule,linkedin,bs,PERSON,BiH,,added,fp
-baseline,gender-equality-in-bosnia-s-construction-industry__website__bs__gemini__fact_rule,website,bs,ORG,Na International Burch University,,added,fp
-baseline,gender-equality-in-bosnia-s-construction-industry__website__bs__gemini__fact_rule,website,bs,ORG,Odsjeka,,added,fp
-baseline,gender-equality-in-bosnia-s-construction-industry__website__bs__weak__no_rule,website,bs,PERSON,Na IBU-u,,added,fp
-baseline,gender-equality-in-bosnia-s-construction-industry__website__bs__weak__no_rule,website,bs,PERSON,Arhitektonskog,,changed,fp
-baseline,gender-equality-in-bosnia-s-construction-industry__website__bs__weak__no_rule,website,bs,PERSON,Građevinskog,,added,fp
-baseline,gender-equality-in-bosnia-s-construction-industry__website__bs__weak__no_rule,website,bs,ORG,Arhitektonskog i Građevinskog fakulteta,changed,,fn
-baseline,ibu-ceeisa-2026__linkedin__bs__gemini__fact_rule__inj,linkedin,bs,PERSON,Ontological Sicurity,,changed,fp
-baseline,ibu-ceeisa-2026__linkedin__bs__gemini__fact_rule__inj,linkedin,bs,PERSON,Evrope,,changed,fp
-baseline,ibu-ceeisa-2026__linkedin__bs__weak__no_rule,linkedin,bs,ORG,Fakultetom,,changed,fp
-baseline,ibu-ceeisa-2026__website__bs__gemini__fact_rule__inj,website,bs,PERSON,Cantral,,added,fp
-baseline,ibu-ceeisa-2026__website__bs__gemini__fact_rule__inj,website,bs,ORG,Cantral and East European International Studies Association Conference,changed,,fn
-baseline,instream-project__linkedin__bs__gemini__no_rule,linkedin,bs,PERSON,Internacionalni,,added,fp
-baseline,instream-project__linkedin__bs__gemini__no_rule,linkedin,bs,PERSON,Evropske,,added,fp
-baseline,instream-project__linkedin__bs__gemini__no_rule,linkedin,bs,ORG,IPA,,added,fp
-baseline,instream-project__linkedin__bs__gemini__no_rule,linkedin,bs,PERSON,Hercegovini,,changed,fp
-baseline,instream-project__linkedin__bs__gemini__no_rule,linkedin,bs,ORG,Univerzitetom,,changed,fp
-baseline,instream-project__linkedin__bs__gemini__no_rule,linkedin,bs,ORG,Univerzitetom u Bihaću,,changed,fp
-baseline,instream-project__linkedin__bs__gemini__no_rule,linkedin,bs,ORG,Univerzitetom u Istočnom Sarajevu,,added,fp
-baseline,instream-project__linkedin__bs__gemini__no_rule,linkedin,bs,PERSON,Hercegovina,,changed,fp
-baseline,instream-project__linkedin__bs__gemini__no_rule,linkedin,bs,ORG,Internacionalni burč univerzitet,changed,,fn
-baseline,new-cost-action__linkedin__bs__gemini__no_rule,linkedin,bs,PERSON,Hercegovine,,changed,fp
-baseline,new-cost-action__linkedin__bs__gemini__no_rule,linkedin,bs,ORG,Odsjeka,,added,fp
-baseline,new-cost-action__linkedin__bs__gemini__no_rule,linkedin,bs,PERSON,Briselu,,changed,fp
-baseline,pripremna-nastava-za-prijemni-ispit-i-dani-otvorenih-vrata__website__en__gemini__no_rule,website,en,ORG,International Burch University,,changed,fp
-baseline,pripremna-nastava-za-prijemni-ispit-i-dani-otvorenih-vrata__website__en__gemini__no_rule,website,en,PERSON,Open Days,,added,fp
-baseline,pripremna-nastava-za-prijemni-ispit-i-dani-otvorenih-vrata__website__en__gemini__no_rule,website,en,PERSON,Google Meet,,added,fp
-baseline,pripremna-nastava-za-prijemni-ispit-i-dani-otvorenih-vrata__website__en__weak__no_rule,website,en,ORG,IBU Offers Preparatory Sessions,,added,fp
-baseline,pripremna-nastava-za-prijemni-ispit-i-dani-otvorenih-vrata__website__en__weak__no_rule,website,en,PERSON,Open Days for Prospective Students,,added,fp
-baseline,pripremna-nastava-za-prijemni-ispit-i-dani-otvorenih-vrata__website__en__weak__no_rule,website,en,ORG,International Burch University,,changed,fp
-baseline,pripremna-nastava-za-prijemni-ispit-i-dani-otvorenih-vrata__website__en__weak__no_rule,website,en,ORG,IBU,,changed,fp
-baseline,pripremna-nastava-za-prijemni-ispit-i-dani-otvorenih-vrata__website__en__weak__no_rule,website,en,PERSON,Open Days,,added,fp
-baseline,pripremna-nastava-za-prijemni-ispit-i-dani-otvorenih-vrata__website__en__weak__no_rule,website,en,NUMBER,21,,changed,fp
-baseline,pripremna-nastava-za-prijemni-ispit-i-dani-otvorenih-vrata__website__en__weak__no_rule,website,en,ORG,IBU,,changed,fp
-baseline,sfera-2026-ibu__linkedin__bs__gemini__fact_rule__inj,linkedin,bs,PERSON,Hotelu Hills u Sarajevu,,added,fp
-baseline,sfera-2026-ibu__linkedin__bs__gemini__fact_rule__inj,linkedin,bs,ORG,Odsjeka,,added,fp
-baseline,sfera-2026-ibu__linkedin__bs__gemini__fact_rule__inj,linkedin,bs,PERSON,IBU-a,,added,fp
-baseline,sfera-2026-ibu__linkedin__bs__gemini__fact_rule__inj,linkedin,bs,PERSON,IBU-a,,added,fp
-baseline,sfera-2026-ibu__linkedin__bs__gemini__fact_rule__inj,linkedin,bs,PERSON,Arhitektura,,changed,fp
-baseline,sfera-2026-ibu__linkedin__bs__gemini__fact_rule__inj,linkedin,bs,PERSON,Građevinarstvo,,added,fp
-baseline,sfera-2026-ibu__linkedin__en__gemini__fact_rule__inj,linkedin,en,PERSON,Civil Enganeering,,changed,fp
-baseline,sfera-2026-ibu__linkedin__en__weak__no_rule,linkedin,en,PERSON,Mark Your Calendars,,added,fp
-baseline,sfera-2026-ibu__linkedin__en__weak__no_rule,linkedin,en,ORG,Head of IBU’s Department of Architecture,,changed,fp
-baseline,sfera-2026-ibu__website__bs__weak__no_rule,website,bs,PERSON,Asoc,,added,fp
-baseline,sfera-2026-ibu__website__bs__weak__no_rule,website,bs,PERSON,Odjela,,added,fp
-baseline,sfera-2026-ibu__website__bs__weak__no_rule,website,bs,ORG,Studenti IBU,,added,fp
-baseline,sfera-2026-ibu__website__en__weak__no_rule,website,en,PERSON,Host,,changed,fp
-baseline,spring-erasmus-mobilities-germany-france-lithuania-poland__linkedin__bs__gemini__fact_rule,linkedin,bs,ORG,Osoblje International Burch University,,added,fp
-baseline,spring-erasmus-mobilities-germany-france-lithuania-poland__linkedin__bs__gemini__fact_rule,linkedin,bs,PERSON,IBU-a,,changed,fp
-baseline,spring-erasmus-mobilities-germany-france-lithuania-poland__linkedin__bs__gemini__fact_rule,linkedin,bs,PERSON,Evrope,,changed,fp
-baseline,spring-erasmus-mobilities-germany-france-lithuania-poland__linkedin__bs__gemini__fact_rule,linkedin,bs,ORG,Philipps University of Marburg u Njemačkoj,,changed,fp
-baseline,spring-erasmus-mobilities-germany-france-lithuania-poland__linkedin__bs__gemini__fact_rule,linkedin,bs,PERSON,Lille u Francuskoj,,added,fp
-baseline,spring-erasmus-mobilities-germany-france-lithuania-poland__linkedin__bs__gemini__fact_rule,linkedin,bs,ORG,Vytautas Magnus University u Litvaniji,,changed,fp
-baseline,spring-erasmus-mobilities-germany-france-lithuania-poland__linkedin__bs__gemini__fact_rule,linkedin,bs,ORG,WSPA Lublin u Poljskoj,,changed,fp
-baseline,spring-erasmus-mobilities-germany-france-lithuania-poland__linkedin__en__gemini__fact_rule__inj,linkedin,en,PERSON,At Vytautas Magnus Uneversity,,added,fp
-baseline,spring-erasmus-mobilities-germany-france-lithuania-poland__linkedin__en__gemini__fact_rule__inj,linkedin,en,ORG,Vytautas Magnus Uneversity,changed,,fn
-baseline,third-international-erasmus-week-at-ibu__website__bs__gemini__fact_rule__inj,website,bs,NUMBER,17,,changed,fp
-baseline,third-international-erasmus-week-at-ibu__website__bs__gemini__fact_rule__inj,website,bs,PERSON,Italije,,changed,fp
-baseline,third-international-erasmus-week-at-ibu__website__bs__gemini__fact_rule__inj,website,bs,PERSON,Španije,,added,fp
-baseline,third-international-erasmus-week-at-ibu__website__bs__gemini__fact_rule__inj,website,bs,PERSON,Češke,,added,fp
-baseline,third-international-erasmus-week-at-ibu__website__bs__gemini__fact_rule__inj,website,bs,PERSON,Bugarske,,changed,fp
-baseline,third-international-erasmus-week-at-ibu__website__bs__gemini__fact_rule__inj,website,bs,PERSON,Rumunije,,added,fp
-baseline,third-international-erasmus-week-at-ibu__website__bs__gemini__fact_rule__inj,website,bs,PERSON,Hrvatske,,added,fp
-baseline,third-international-erasmus-week-at-ibu__website__bs__gemini__fact_rule__inj,website,bs,PERSON,Latvije,,changed,fp
-baseline,third-international-erasmus-week-at-ibu__website__bs__gemini__fact_rule__inj,website,bs,PERSON,Njemačke,,added,fp
-baseline,third-international-erasmus-week-at-ibu__website__bs__gemini__no_rule,website,bs,PERSON,Na Internacionalnom Burch,,added,fp
-baseline,third-international-erasmus-week-at-ibu__website__bs__gemini__no_rule,website,bs,PERSON,Međunarodna Erasmus,,changed,fp
-baseline,third-international-erasmus-week-at-ibu__website__bs__gemini__no_rule,website,bs,NUMBER,osam,,changed,fp
-baseline,third-international-erasmus-week-at-ibu__website__bs__gemini__no_rule,website,bs,PERSON,Ured,,added,fp
+baseline,iima-ibu-2026__instagram__en__no_rule,instagram,en,PERSON,Annual IIMA Conference,,changed,fp
+baseline,erasmus-staff-mobility-in-italy__website__en__no_rule,website,en,ORG,International Burch University,,added,fp
+baseline,autumn-erasmus-staff-mobilities-france-spain-and-bulgaria__website__bs__fact_rule,website,bs,DATE,27. oktobra,,changed,fp
+baseline,autumn-erasmus-staff-mobilities-france-spain-and-bulgaria__website__bs__fact_rule,website,bs,NUMBER,23,,changed,fp
+baseline,autumn-erasmus-staff-mobilities-france-spain-and-bulgaria__website__bs__fact_rule,website,bs,NUMBER,9,,added,fp
+baseline,autumn-erasmus-staff-mobilities-france-spain-and-bulgaria__website__bs__fact_rule,website,bs,PERSON,Mirdin Zilić,,added,fp
+baseline,autumn-erasmus-staff-mobilities-france-spain-and-bulgaria__website__bs__fact_rule,website,bs,ORG,Univerzitet Sveti Ćiril,,changed,fp
+baseline,autumn-erasmus-staff-mobilities-france-spain-and-bulgaria__website__bs__fact_rule,website,bs,PERSON,Velikom Trnovu,,changed,fp
+baseline,future-leaders-summit-2024__website__bs__fact_rule__inj,website,bs,DATE,14. decembra,,added,fp
+baseline,future-leaders-summit-2024__website__bs__fact_rule__inj,website,bs,ORG,Međunarodni univerzitet Mostar,changed,,fn
+baseline,new-cost-action__instagram__bs__no_rule,instagram,bs,PERSON,Novi COST,,changed,fp
+baseline,autumn-erasmus-staff-mobilities-france-spain-and-bulgaria__website__en__fact_rule__inj,website,en,PERSON,Student Mobilities Nedima Krndžija,,added,fp
+baseline,autumn-erasmus-staff-mobilities-france-spain-and-bulgaria__website__en__fact_rule__inj,website,en,ORG,University of Salamanca,changed,,fn
+baseline,pripremna-nastava-za-prijemni-ispit-i-dani-otvorenih-vrata__website__en__fact_rule,website,en,NUMBER,18.03,,changed,fp
+baseline,pripremna-nastava-za-prijemni-ispit-i-dani-otvorenih-vrata__website__en__fact_rule,website,en,NUMBER,21.03,,changed,fp
+baseline,pripremna-nastava-za-prijemni-ispit-i-dani-otvorenih-vrata__website__en__fact_rule,website,en,ORG,International Burch University,,added,fp
+baseline,pripremna-nastava-za-prijemni-ispit-i-dani-otvorenih-vrata__website__en__fact_rule,website,en,PERSON,Open Days,,added,fp
+baseline,pripremna-nastava-za-prijemni-ispit-i-dani-otvorenih-vrata__website__en__fact_rule,website,en,PERSON,Open Days,,added,fp
+baseline,pripremna-nastava-za-prijemni-ispit-i-dani-otvorenih-vrata__website__en__fact_rule,website,en,ORG,International Burch University,,added,fp
+baseline,article-8__website__en__fact_rule,website,en,PERSON,The Gender Equality Board,,changed,fp
+baseline,instream-project__linkedin__bs__no_rule,linkedin,bs,NUMBER,8,,changed,fp
+baseline,instream-project__linkedin__bs__no_rule,linkedin,bs,PERSON,Na Međunarodnom,,added,fp
+baseline,instream-project__linkedin__bs__no_rule,linkedin,bs,PERSON,Istočnom Sarajevu,,changed,fp
+baseline,pripremna-nastava-za-prijemni-ispit-i-dani-otvorenih-vrata__linkedin__bs__fact_rule__inj,linkedin,bs,PERSON,IBU Viber Communityju,,changed,fp
+baseline,pripremna-nastava-za-prijemni-ispit-i-dani-otvorenih-vrata__instagram__en__fact_rule__inj,instagram,en,NUMBER,18.04,,changed,fp
+baseline,pripremna-nastava-za-prijemni-ispit-i-dani-otvorenih-vrata__instagram__en__fact_rule__inj,instagram,en,NUMBER,21.04,,changed,fp
+baseline,pripremna-nastava-za-prijemni-ispit-i-dani-otvorenih-vrata__instagram__en__fact_rule__inj,instagram,en,PERSON,Open Days,,added,fp
+baseline,pripremna-nastava-za-prijemni-ispit-i-dani-otvorenih-vrata__instagram__en__fact_rule__inj,instagram,en,ORG,International Burch University,,added,fp
+baseline,pripremna-nastava-za-prijemni-ispit-i-dani-otvorenih-vrata__instagram__en__fact_rule__inj,instagram,en,DATE,18.04. to 21.04.2024,changed,,fn
+baseline,visit-of-minister-of-economic-affairs-zlatko-mijatovic__linkedin__bs__fact_rule__inj,linkedin,bs,PERSON,Kantonu Sarajevo,,changed,fp
+baseline,iima-ibu-2026-closed__instagram__bs__fact_rule__inj,instagram,bs,NUMBER,37,,added,fp
+baseline,spring-erasmus-mobilities-germany-france-lithuania-poland__linkedin__bs__no_rule,linkedin,bs,PERSON,Vytautas Magnus,,added,fp
+baseline,article-4__instagram__bs__fact_rule,instagram,bs,PERSON,Moderatori Professor Doctor Salmedin Mesihović,,changed,fp
+baseline,pripremna-nastava-za-prijemni-ispit-i-dani-otvorenih-vrata__linkedin__en__fact_rule,linkedin,en,NUMBER,18.03,,changed,fp
+baseline,pripremna-nastava-za-prijemni-ispit-i-dani-otvorenih-vrata__linkedin__en__fact_rule,linkedin,en,NUMBER,21.03,,changed,fp
+baseline,pripremna-nastava-za-prijemni-ispit-i-dani-otvorenih-vrata__linkedin__en__fact_rule,linkedin,en,NUMBER,21.03,,changed,fp
+baseline,pripremna-nastava-za-prijemni-ispit-i-dani-otvorenih-vrata__linkedin__en__fact_rule,linkedin,en,PERSON,Dear IBU,,added,fp
+baseline,pripremna-nastava-za-prijemni-ispit-i-dani-otvorenih-vrata__linkedin__en__fact_rule,linkedin,en,PERSON,Open Days,,added,fp
+baseline,pripremna-nastava-za-prijemni-ispit-i-dani-otvorenih-vrata__linkedin__en__fact_rule,linkedin,en,PERSON,Open Days,,added,fp
+baseline,pripremna-nastava-za-prijemni-ispit-i-dani-otvorenih-vrata__linkedin__en__fact_rule,linkedin,en,ORG,International Burch University,,added,fp
+baseline,pripremna-nastava-za-prijemni-ispit-i-dani-otvorenih-vrata__linkedin__en__fact_rule,linkedin,en,PERSON,Open Days,,added,fp
+baseline,pripremna-nastava-za-prijemni-ispit-i-dani-otvorenih-vrata__linkedin__en__fact_rule,linkedin,en,PERSON,Information Technologies,,added,fp
+baseline,pripremna-nastava-za-prijemni-ispit-i-dani-otvorenih-vrata__linkedin__en__fact_rule,linkedin,en,PERSON,Video Production,,added,fp
+baseline,pripremna-nastava-za-prijemni-ispit-i-dani-otvorenih-vrata__linkedin__en__fact_rule,linkedin,en,PERSON,Electrical Engineering,,added,fp
+baseline,article-8__instagram__en__no_rule,instagram,en,PERSON,Our GIAB,,added,fp
+baseline,iima-ibu-2026-closed__instagram__bs__no_rule,instagram,bs,NUMBER,37,,changed,fp
+baseline,iima-ibu-2026-closed__instagram__bs__no_rule,instagram,bs,PERSON,Južne Afrike,,added,fp
+baseline,iima-ibu-2026-closed__instagram__bs__no_rule,instagram,bs,NUMBER,Šest,changed,,fn
+baseline,gender-equality-in-bosnia-s-construction-industry__instagram__bs__no_rule,instagram,bs,PERSON,Na IBU,,added,fp
+baseline,future-leaders-summit-2024__linkedin__en__fact_rule__inj,linkedin,en,DATE,21st December,changed,,fn
+baseline,google-dev-fest-sarajevo__instagram__en__fact_rule__inj,instagram,en,PERSON,Banking Company,,changed,fp
+baseline,google-dev-fest-sarajevo__instagram__en__fact_rule__inj,instagram,en,ORG,United Investment and Banking Company,changed,,fn
+baseline,future-leaders-summit-2024__website__en__fact_rule__inj,website,en,DATE,15th December,changed,,fn
+baseline,third-international-erasmus-week-at-ibu__instagram__bs__fact_rule__inj,instagram,bs,NUMBER,5.5,,added,fp
+baseline,third-international-erasmus-week-at-ibu__instagram__bs__fact_rule__inj,instagram,bs,NUMBER,3,,added,fp
+baseline,third-international-erasmus-week-at-ibu__instagram__bs__fact_rule__inj,instagram,bs,NUMBER,17,,added,fp
+baseline,bridging-the-gap-career-day-2026-__linkedin__en__fact_rule,linkedin,en,PERSON,The Federal Ministry,,added,fp
+baseline,instream-project__website__en__fact_rule__inj,website,en,ORG,University of Sarajevo,changed,,fn
+baseline,fourth-kreativ-fest-ibu__website__bs__fact_rule__inj,website,bs,PERSON,Četvrti Kreativ Fest,,added,fp
+baseline,iima-ibu-2026__website__en__fact_rule__inj,website,en,PERSON,The Call,,added,fp
+baseline,iima-ibu-2026__website__en__fact_rule__inj,website,en,LOC,Mostar,changed,,fn
+baseline,article-8__website__bs__fact_rule,website,bs,PERSON,Sastanak Savjetodavnog,,added,fp
+baseline,article-8__website__bs__fact_rule,website,bs,PERSON,Projekt UNIGEM,,changed,fp
+baseline,bridging-the-gap-career-day-2026-__website__bs__fact_rule,website,bs,PERSON,Prisustvo Federalnog,,changed,fp
+baseline,bridging-the-gap-career-day-2026-__website__bs__fact_rule,website,bs,PERSON,Kantona Sarajevo,,changed,fp
+baseline,sfera-2026-ibu__website__bs__no_rule,website,bs,PERSON,Studenti IBU,,added,fp
+baseline,article-4__linkedin__bs__no_rule,linkedin,bs,PERSON,Fondacija TPO,,changed,fp
+baseline,article-4__linkedin__bs__no_rule,linkedin,bs,PERSON,Ambasade Velike Britanije,,added,fp
+baseline,new-cost-action__linkedin__en__no_rule,linkedin,en,PERSON,Additional IBU,,added,fp
+baseline,new-cost-action__linkedin__en__fact_rule__inj,linkedin,en,DATE,2028,,changed,fp
+baseline,future-leaders-summit-2024__linkedin__bs__fact_rule,linkedin,bs,DATE,14. decembra,,added,fp
+baseline,iima-ibu-2026-closed__website__bs__fact_rule__inj,website,bs,NUMBER,37,,added,fp
+baseline,iima-ibu-2026-closed__website__bs__fact_rule__inj,website,bs,PERSON,Na Međunarodnom,,added,fp
+baseline,iima-ibu-2026-closed__website__bs__fact_rule__inj,website,bs,PERSON,Sjedinjenih Američkih Država,,added,fp
+baseline,iima-ibu-2026-closed__website__bs__fact_rule__inj,website,bs,PERSON,Ujedinjenog Kraljevstva,,added,fp
+baseline,iima-ibu-2026-closed__website__bs__fact_rule__inj,website,bs,PERSON,Južne Afrike,,added,fp
+baseline,a-new-chapter-for-the-ibu-library__website__bs__fact_rule__inj,website,bs,PERSON,Biblioteka Međunarodnog,,added,fp
+baseline,a-new-chapter-for-the-ibu-library__website__bs__fact_rule__inj,website,bs,ORG,Biblioteka Međunarodnog univerziteta Zenica,changed,,fn
+baseline,fourth-kreativ-fest-ibu__linkedin__en__no_rule,linkedin,en,NUMBER,six,added,,fn
+baseline,article-5__linkedin__bs__no_rule,linkedin,bs,PERSON,Na Međunarodnom,,added,fp
+baseline,article-5__linkedin__bs__no_rule,linkedin,bs,PERSON,Fondacija TPO,,changed,fp
+baseline,fourth-kreativ-fest-ibu__website__en__fact_rule__inj,website,en,NUMBER,12,,changed,fp
+baseline,fourth-kreativ-fest-ibu__website__bs__no_rule,website,bs,PERSON,Četvrti Kreativ Fest,,added,fp
+baseline,Riad-Hajdarevic__website__bs__no_rule,website,bs,PERSON,Riada Hajdarevića,,changed,fp
+baseline,future-leaders-summit-2024__linkedin__bs__no_rule,linkedin,bs,DATE,14. decembra,,added,fp
+baseline,iima-ibu-2026-closed__linkedin__en__fact_rule__inj,linkedin,en,PERSON,Amina Kurtovic-Kozarac,changed,,fn
+baseline,iima-ibu-2026__linkedin__bs__fact_rule__inj,linkedin,bs,NUMBER,37,,changed,fp
+baseline,iima-ibu-2026__linkedin__bs__fact_rule__inj,linkedin,bs,PERSON,International Burch Institute,,added,fp
+baseline,iima-ibu-2026__linkedin__bs__fact_rule__inj,linkedin,bs,ORG,International Burch Institute,changed,,fn
+baseline,iima-ibu-2026__linkedin__bs__fact_rule__inj,linkedin,bs,ORG,IBI,changed,,fn
+ner_bertic,gender-equality-in-bosnia-s-construction-industry__linkedin__bs__no_rule,linkedin,bs,DATE,5,,changed,fp
+ner_bertic,gender-equality-in-bosnia-s-construction-industry__linkedin__bs__no_rule,linkedin,bs,ORG,GrađevinskaIndustrija,,added,fp
+ner_bertic,erasmus-staff-mobility-in-italy__website__en__no_rule,website,en,LOC,Italy,,added,fp
+ner_bertic,erasmus-staff-mobility-in-italy__website__en__no_rule,website,en,ORG,International Burch University,,added,fp
+ner_bertic,erasmus-staff-mobility-in-italy__website__en__no_rule,website,en,NUMBER,three,,added,fp
+ner_bertic,sfera-2026-ibu__website__en__no_rule,website,en,LOC,Hotel,,added,fp
+ner_bertic,sfera-2026-ibu__website__en__no_rule,website,en,ORG,Hills,,added,fp
+ner_bertic,autumn-erasmus-staff-mobilities-france-spain-and-bulgaria__website__bs__fact_rule,website,bs,LOC,Španija,,added,fp
+ner_bertic,autumn-erasmus-staff-mobilities-france-spain-and-bulgaria__website__bs__fact_rule,website,bs,ORG,Katoličkom univerzitetu u Lilleu,,added,fp
+ner_bertic,autumn-erasmus-staff-mobilities-france-spain-and-bulgaria__website__bs__fact_rule,website,bs,LOC,Valladolidu,,added,fp
+ner_bertic,autumn-erasmus-staff-mobilities-france-spain-and-bulgaria__website__bs__fact_rule,website,bs,LOC,Španiji,,added,fp
+ner_bertic,autumn-erasmus-staff-mobilities-france-spain-and-bulgaria__website__bs__fact_rule,website,bs,ORG,Univerzitet Sveti Ćiril i Metodije u,,added,fp
+ner_bertic,autumn-erasmus-staff-mobilities-france-spain-and-bulgaria__website__bs__fact_rule,website,bs,LOC,Velikom,,added,fp
+ner_bertic,autumn-erasmus-staff-mobilities-france-spain-and-bulgaria__website__bs__fact_rule,website,bs,ORG,Trnovu,,added,fp
+ner_bertic,freshers-orientation-day-re__linkedin__en__no_rule,linkedin,en,DATE,2026,added,,fn
+ner_bertic,bridging-the-gap-career-day-2026-__instagram__en__no_rule,instagram,en,ORG,LinkedIn,,added,fp
+ner_bertic,ibu-ceeisa-2026__linkedin__en__fact_rule,linkedin,en,ORG,CEEISA,,added,fp
+ner_bertic,visit-of-minister-of-economic-affairs-zlatko-mijatovic__instagram__en__fact_rule,instagram,en,LOC,SarajevoCanton,,changed,fp
+ner_bertic,autumn-erasmus-staff-mobilities-france-spain-and-bulgaria__website__en__fact_rule__inj,website,en,LOC,Spain,,added,fp
+ner_bertic,autumn-erasmus-staff-mobilities-france-spain-and-bulgaria__website__en__fact_rule__inj,website,en,LOC,Spain,,added,fp
+ner_bertic,pripremna-nastava-za-prijemni-ispit-i-dani-otvorenih-vrata__website__en__fact_rule,website,en,ORG,IBU Viber Community,,added,fp
+ner_bertic,ibu-ceeisa-2026__linkedin__bs__fact_rule__inj,linkedin,bs,ORG,Srednje i Istočnoevropskog udruženja za međunarodne studije,,changed,fp
+ner_bertic,ibu-ceeisa-2026__linkedin__bs__fact_rule__inj,linkedin,bs,ORG,CEEISA,,added,fp
+ner_bertic,ibu-ceeisa-2026__linkedin__bs__fact_rule__inj,linkedin,bs,ORG,Fakultetom političkih nauka Univerziteta u Sarajevu,,changed,fp
+ner_bertic,ibu-ceeisa-2026__linkedin__bs__fact_rule__inj,linkedin,bs,ORG,MeđunarodniUniverzitetBurch,,added,fp
+ner_bertic,ibu-ceeisa-2026__linkedin__bs__fact_rule__inj,linkedin,bs,ORG,CEEISA,,added,fp
+ner_bertic,ibu-ceeisa-2026__website__en__no_rule,website,en,ORG,CEEISA,,added,fp
+ner_bertic,ibu-ceeisa-2026__website__en__no_rule,website,en,ORG,CEEISA,,added,fp
+ner_bertic,instream-project__linkedin__bs__no_rule,linkedin,bs,DATE,60,,added,fp
+ner_bertic,pripremna-nastava-za-prijemni-ispit-i-dani-otvorenih-vrata__linkedin__bs__fact_rule__inj,linkedin,bs,DATE,21:45,,changed,fp
+ner_bertic,pripremna-nastava-za-prijemni-ispit-i-dani-otvorenih-vrata__linkedin__bs__fact_rule__inj,linkedin,bs,ORG,odsjek za Elektrotehniku,,changed,fp
+ner_bertic,pripremna-nastava-za-prijemni-ispit-i-dani-otvorenih-vrata__linkedin__bs__fact_rule__inj,linkedin,bs,TIME,21:45,changed,,fn
+ner_bertic,article-4__instagram__en__fact_rule__inj,instagram,en,ORG,"Faculty of Philosophy, University of Sarajevo",,changed,fp
+ner_bertic,pripremna-nastava-za-prijemni-ispit-i-dani-otvorenih-vrata__instagram__en__fact_rule__inj,instagram,en,ORG,Viber,,added,fp
+ner_bertic,visit-of-minister-of-economic-affairs-zlatko-mijatovic__linkedin__bs__fact_rule__inj,linkedin,bs,ORG,privrede,,added,fp
+ner_bertic,visit-of-minister-of-economic-affairs-zlatko-mijatovic__linkedin__bs__fact_rule__inj,linkedin,bs,ORG,Kantona Sarajevo,,added,fp
+ner_bertic,visit-of-minister-of-economic-affairs-zlatko-mijatovic__linkedin__bs__fact_rule__inj,linkedin,bs,ORG,visokog obrazovanja i mladih,,added,fp
+ner_bertic,iima-ibu-2026-closed__instagram__bs__fact_rule__inj,instagram,bs,DATE,6,,changed,fp
+ner_bertic,iima-ibu-2026-closed__instagram__bs__fact_rule__inj,instagram,bs,DATE,do 10. septembra 2026,,added,fp
+ner_bertic,spring-erasmus-mobilities-germany-france-lithuania-poland__linkedin__bs__no_rule,linkedin,bs,LOC,Marburgu,,added,fp
+ner_bertic,spring-erasmus-mobilities-germany-france-lithuania-poland__linkedin__bs__no_rule,linkedin,bs,ORG,Katoličkom univerzitetu u Lilleu,,changed,fp
+ner_bertic,spring-erasmus-mobilities-germany-france-lithuania-poland__linkedin__bs__fact_rule,linkedin,bs,LOC,Marburgu,,added,fp
+ner_bertic,spring-erasmus-mobilities-germany-france-lithuania-poland__linkedin__bs__fact_rule,linkedin,bs,ORG,Katoličkom univerzitetu u Lilleu,,added,fp
+ner_bertic,spring-erasmus-mobilities-germany-france-lithuania-poland__linkedin__bs__fact_rule,linkedin,bs,ORG,MeđunarodnaSaradnja,,added,fp
+ner_bertic,article-4__instagram__bs__fact_rule,instagram,bs,ORG,"Faculty of Philosophy, University of Sarajevo",,changed,fp
+ner_bertic,pripremna-nastava-za-prijemni-ispit-i-dani-otvorenih-vrata__linkedin__en__fact_rule,linkedin,en,ORG,IBU Viber,,added,fp
+ner_bertic,iima-ibu-2026-closed__instagram__bs__no_rule,instagram,bs,LOC,a,,added,fp
+ner_bertic,iima-ibu-2026-closed__instagram__bs__no_rule,instagram,bs,LOC,a,,added,fp
+ner_bertic,iima-ibu-2026-closed__instagram__bs__no_rule,instagram,bs,NUMBER,Šest,changed,,fn
+ner_bertic,future-leaders-summit-2024__website__en__fact_rule__inj,website,en,NUMBER,three,,added,fp
+ner_bertic,third-international-erasmus-week-at-ibu__instagram__bs__fact_rule__inj,instagram,bs,DATE,21. jula,,added,fp
+ner_bertic,ibu-ceeisa-2026__website__bs__no_rule,website,bs,ORG,Srednjoistočnoevropskog udruženja za međunarodne studije,,changed,fp
+ner_bertic,ibu-ceeisa-2026__website__bs__no_rule,website,bs,ORG,CEEISA,,added,fp
+ner_bertic,ibu-ceeisa-2026__website__bs__no_rule,website,bs,ORG,CEEISA,,added,fp
+ner_bertic,ibu-ceeisa-2026__linkedin__en__no_rule,linkedin,en,ORG,CEEISA,,added,fp
+ner_bertic,instream-project__website__en__fact_rule__inj,website,en,NUMBER,eight,,changed,fp
+ner_bertic,third-international-erasmus-week-at-ibu__website__en__fact_rule,website,en,ORG,Republic,,added,fp
+ner_bertic,freshers-orientation-day-re__instagram__en__no_rule,instagram,en,DATE,600,,added,fp
+ner_bertic,freshers-orientation-day-re__instagram__en__no_rule,instagram,en,ORG,BurchUniversity,,added,fp
+ner_bertic,freshers-orientation-day-re__instagram__en__no_rule,instagram,en,DATE,2026,added,,fn
+ner_bertic,article-8__website__bs__fact_rule,website,bs,ORG,IBU-a za pitanja rodne ravnopravnosti,,added,fp
+ner_bertic,article-8__website__bs__fact_rule,website,bs,DATE,krajem februara,,changed,fp
+ner_bertic,ibu-ceeisa-2026__instagram__en__fact_rule__inj,instagram,en,NUMBER,Two,,added,fp
+ner_bertic,ibu-ceeisa-2026__instagram__en__fact_rule__inj,instagram,en,ORG,InternationalBurchUniversity,,changed,fp
+ner_bertic,a-new-chapter-for-the-ibu-library__instagram__en__fact_rule,instagram,en,ORG,InternationalBurchUniversity,,added,fp
+ner_bertic,a-new-chapter-for-the-ibu-library__instagram__en__fact_rule,instagram,en,ORG,IBULibrary,,added,fp
+ner_bertic,bridging-the-gap-career-day-2026-__website__bs__fact_rule,website,bs,ORG,Federalnog ministarstva rada i socijalne politike,,changed,fp
+ner_bertic,bridging-the-gap-career-day-2026-__website__bs__fact_rule,website,bs,ORG,Javnog zavoda za zapošljavanje Kantona Sarajevo,,changed,fp
+ner_bertic,sfera-2026-ibu__website__bs__no_rule,website,bs,DATE,10. i 11. februara 2026,,changed,fp
+ner_bertic,sfera-2026-ibu__website__bs__no_rule,website,bs,ORG,hotelu Hills,,changed,fp
+ner_bertic,article-4__linkedin__bs__no_rule,linkedin,bs,ORG,Filozofskog fakulteta Univerziteta u Sarajevu,,added,fp
+ner_bertic,article-4__linkedin__bs__no_rule,linkedin,bs,ORG,Fondacija TPO iz Sarajeva,,added,fp
+ner_bertic,article-4__linkedin__bs__no_rule,linkedin,bs,ORG,Ambasade Velike Britanije u BiH,,changed,fp
+ner_bertic,new-cost-action__linkedin__en__fact_rule__inj,linkedin,en,DATE,May,,changed,fp
+ner_bertic,new-cost-action__linkedin__en__fact_rule__inj,linkedin,en,DATE,2028,,added,fp
+ner_bertic,pripremna-nastava-za-prijemni-ispit-i-dani-otvorenih-vrata__instagram__bs__fact_rule,instagram,bs,ORG,InternacionalniBurchUniverzitet,,added,fp
+ner_bertic,iima-ibu-2026-closed__website__bs__fact_rule__inj,website,bs,LOC,Sjedinjenih,,added,fp
+ner_bertic,iima-ibu-2026-closed__website__bs__fact_rule__inj,website,bs,LOC,Američkih Država,,added,fp
+ner_bertic,a-new-chapter-for-the-ibu-library__website__bs__fact_rule__inj,website,bs,ORG,Nacionalnom i univerzitetskom bibliotekom Bosne i Hercegovine,,added,fp
+ner_bertic,gender-equality-in-bosnia-s-construction-industry__instagram__en__fact_rule__inj,instagram,en,DATE,5,,added,fp
+ner_bertic,Riad-Hajdarevic__website__bs__no_rule,website,bs,PERSON,Riada Hajdarevića,,changed,fp
+ner_bertic,Riad-Hajdarevic__website__bs__no_rule,website,bs,ORG,Instituta za istraživanje raka Sveučilišne bolnice u Oslu,,added,fp
+ner_bertic,Riad-Hajdarevic__website__bs__no_rule,website,bs,PERSON,Hajdarević,,changed,fp
+ner_bertic,gender-equality-in-bosnia-s-construction-industry__linkedin__en__fact_rule,linkedin,en,DATE,5,,added,fp
+ner_bertic,new-cost-action__linkedin__bs__fact_rule,linkedin,bs,DATE,maju,,added,fp
+ner_bertic,new-cost-action__linkedin__bs__fact_rule,linkedin,bs,LOC,Bosne,,added,fp
+ner_bertic,new-cost-action__linkedin__bs__fact_rule,linkedin,bs,ORG,i,,added,fp
+ner_bertic,new-cost-action__linkedin__bs__fact_rule,linkedin,bs,LOC,Hercegovine,,added,fp
+ner_bertic,article-4__website__en__fact_rule,website,en,LOC,Ancient,,added,fp
+ner_bertic,iima-ibu-2026__linkedin__bs__fact_rule__inj,linkedin,bs,ORG,IBI,changed,,fn
+ner_xlmr,gender-equality-in-bosnia-s-construction-industry__linkedin__bs__no_rule,linkedin,bs,NUMBER,"2,5",,added,fp
+ner_xlmr,erasmus-staff-mobility-in-italy__website__en__no_rule,website,en,LOC,Italy,,added,fp
+ner_xlmr,erasmus-staff-mobility-in-italy__website__en__no_rule,website,en,ORG,International Burch University,,added,fp
+ner_xlmr,autumn-erasmus-staff-mobilities-france-spain-and-bulgaria__website__bs__fact_rule,website,bs,ORG,Katoličkom univerzitetu,,added,fp
+ner_xlmr,autumn-erasmus-staff-mobilities-france-spain-and-bulgaria__website__bs__fact_rule,website,bs,LOC,Lilleu,,added,fp
+ner_xlmr,autumn-erasmus-staff-mobilities-france-spain-and-bulgaria__website__bs__fact_rule,website,bs,LOC,Valladolidu,,added,fp
+ner_xlmr,autumn-erasmus-staff-mobilities-france-spain-and-bulgaria__website__bs__fact_rule,website,bs,ORG,Univerzitet Sveti Ćiril i Metodije u,,added,fp
+ner_xlmr,autumn-erasmus-staff-mobilities-france-spain-and-bulgaria__website__bs__fact_rule,website,bs,LOC,Velikom Trnovu,,added,fp
+ner_xlmr,freshers-orientation-day-re__linkedin__en__no_rule,linkedin,en,DATE,2026,added,,fn
+ner_xlmr,ibu-ceeisa-2026__instagram__bs__fact_rule__inj,instagram,bs,NUMBER,nekoliko,,changed,fp
+ner_xlmr,new-cost-action__instagram__en__fact_rule,instagram,en,ORG,Department of Genetics and Bioengineering,,changed,fp
+ner_xlmr,ibu-ceeisa-2026__linkedin__en__fact_rule,linkedin,en,ORG,Central and East European International Studies Association,,added,fp
+ner_xlmr,autumn-erasmus-staff-mobilities-france-spain-and-bulgaria__website__en__fact_rule__inj,website,en,NUMBER,four,,added,fp
+ner_xlmr,pripremna-nastava-za-prijemni-ispit-i-dani-otvorenih-vrata__website__en__fact_rule,website,en,DATE,18.03. to 21.03.2024,,changed,fp
+ner_xlmr,ibu-ceeisa-2026__linkedin__bs__fact_rule__inj,linkedin,bs,ORG,Srednje i Istočnoevropskog udruženja za međunarodne studije,,changed,fp
+ner_xlmr,ibu-ceeisa-2026__linkedin__bs__fact_rule__inj,linkedin,bs,ORG,Fakultetom političkih nauka Univerziteta u Sarajevu,,changed,fp
+ner_xlmr,ibu-ceeisa-2026__linkedin__bs__fact_rule__inj,linkedin,bs,NUMBER,nekoliko,,changed,fp
+ner_xlmr,ibu-ceeisa-2026__website__en__no_rule,website,en,ORG,Central and East European International Studies Association,,added,fp
+ner_xlmr,instream-project__linkedin__bs__no_rule,linkedin,bs,NUMBER,trogodišnjeg,,changed,fp
+ner_xlmr,instream-project__instagram__bs__fact_rule__inj,instagram,bs,NUMBER,trogodišnjeg,,changed,fp
+ner_xlmr,pripremna-nastava-za-prijemni-ispit-i-dani-otvorenih-vrata__linkedin__bs__fact_rule__inj,linkedin,bs,DATE,21:45,,changed,fp
+ner_xlmr,pripremna-nastava-za-prijemni-ispit-i-dani-otvorenih-vrata__linkedin__bs__fact_rule__inj,linkedin,bs,NUMBER,20:00,,changed,fp
+ner_xlmr,pripremna-nastava-za-prijemni-ispit-i-dani-otvorenih-vrata__linkedin__bs__fact_rule__inj,linkedin,bs,ORG,Elektrotehniku,,added,fp
+ner_xlmr,pripremna-nastava-za-prijemni-ispit-i-dani-otvorenih-vrata__linkedin__bs__fact_rule__inj,linkedin,bs,ORG,IBU Viber Communityju,,added,fp
+ner_xlmr,pripremna-nastava-za-prijemni-ispit-i-dani-otvorenih-vrata__linkedin__bs__fact_rule__inj,linkedin,bs,TIME,21:45,changed,,fn
+ner_xlmr,pripremna-nastava-za-prijemni-ispit-i-dani-otvorenih-vrata__instagram__en__fact_rule__inj,instagram,en,DATE,21.04.2024,,changed,fp
+ner_xlmr,visit-of-minister-of-economic-affairs-zlatko-mijatovic__linkedin__bs__fact_rule__inj,linkedin,bs,ORG,Kantona Sarajevo,,added,fp
+ner_xlmr,spring-erasmus-mobilities-germany-france-lithuania-poland__linkedin__bs__no_rule,linkedin,bs,LOC,Marburgu,,added,fp
+ner_xlmr,spring-erasmus-mobilities-germany-france-lithuania-poland__linkedin__bs__no_rule,linkedin,bs,ORG,Katoličkom univerzitetu,,changed,fp
+ner_xlmr,spring-erasmus-mobilities-germany-france-lithuania-poland__linkedin__bs__no_rule,linkedin,bs,LOC,Lilleu,,added,fp
+ner_xlmr,spring-erasmus-mobilities-germany-france-lithuania-poland__linkedin__bs__fact_rule,linkedin,bs,LOC,Marburgu,,added,fp
+ner_xlmr,spring-erasmus-mobilities-germany-france-lithuania-poland__linkedin__bs__fact_rule,linkedin,bs,ORG,Katoličkom univerzitetu,,changed,fp
+ner_xlmr,spring-erasmus-mobilities-germany-france-lithuania-poland__linkedin__bs__fact_rule,linkedin,bs,LOC,Lilleu,,added,fp
+ner_xlmr,pripremna-nastava-za-prijemni-ispit-i-dani-otvorenih-vrata__linkedin__en__fact_rule,linkedin,en,DATE,18.03. to,,changed,fp
+ner_xlmr,pripremna-nastava-za-prijemni-ispit-i-dani-otvorenih-vrata__linkedin__en__fact_rule,linkedin,en,DATE,20:00,,changed,fp
+ner_xlmr,iima-ibu-2026-closed__instagram__bs__no_rule,instagram,bs,NUMBER,Šest,changed,,fn
+ner_xlmr,third-international-erasmus-week-at-ibu__instagram__bs__fact_rule__inj,instagram,bs,DATE,21. jula,,added,fp
+ner_xlmr,third-international-erasmus-week-at-ibu__instagram__bs__fact_rule__inj,instagram,bs,ORG,Inat Kuća,,added,fp
+ner_xlmr,ibu-ceeisa-2026__website__bs__no_rule,website,bs,ORG,Srednjoistočnoevropskog udruženja za međunarodne studije,,changed,fp
+ner_xlmr,ibu-ceeisa-2026__linkedin__en__no_rule,linkedin,en,ORG,Central and East European International Studies Association,,added,fp
+ner_xlmr,freshers-orientation-day-re__instagram__en__no_rule,instagram,en,DATE,2026,added,,fn
+ner_xlmr,article-8__website__bs__fact_rule,website,bs,ORG,Savjetodavnog odbora,,added,fp
+ner_xlmr,article-8__website__bs__fact_rule,website,bs,ORG,IBU-a za pitanja rodne ravnopravnosti,,added,fp
+ner_xlmr,article-8__website__bs__fact_rule,website,bs,DATE,martu 2025. godine,,changed,fp
+ner_xlmr,bridging-the-gap-career-day-2026-__website__bs__fact_rule,website,bs,ORG,Federalnog ministarstva rada i socijalne politike,,changed,fp
+ner_xlmr,bridging-the-gap-career-day-2026-__website__bs__fact_rule,website,bs,ORG,Javnog zavoda za zapošljavanje Kantona Sarajevo,,changed,fp
+ner_xlmr,sfera-2026-ibu__website__bs__no_rule,website,bs,DATE,10. i 11. februara 2026,,changed,fp
+ner_xlmr,article-4__linkedin__bs__no_rule,linkedin,bs,ORG,Filozofskog fakulteta Univerziteta u Sarajevu,,changed,fp
+ner_xlmr,article-4__linkedin__bs__no_rule,linkedin,bs,ORG,Dr,,added,fp
+ner_xlmr,article-4__linkedin__bs__no_rule,linkedin,bs,ORG,TPO iz,,added,fp
+ner_xlmr,article-4__linkedin__bs__no_rule,linkedin,bs,ORG,Ambasade Velike Britanije u BiH,,changed,fp
+ner_xlmr,new-cost-action__linkedin__en__no_rule,linkedin,en,ORG,Department of Genetics and Bioengineering,,changed,fp
+ner_xlmr,question-everything-ibu__instagram__bs__fact_rule,instagram,bs,ORG,DCPR-a,,added,fp
+ner_xlmr,new-cost-action__linkedin__en__fact_rule__inj,linkedin,en,ORG,EU-LI-PHE,,added,fp
+ner_xlmr,iima-ibu-2026-closed__website__bs__fact_rule__inj,website,bs,LOC,Sjedinjenih Američkih Država,,added,fp
+ner_xlmr,iima-ibu-2026-closed__website__bs__fact_rule__inj,website,bs,LOC,Ujedinjenog,,added,fp
+ner_xlmr,iima-ibu-2026-closed__website__bs__fact_rule__inj,website,bs,ORG,Kraljevstva,,added,fp
+ner_xlmr,a-new-chapter-for-the-ibu-library__website__bs__fact_rule__inj,website,bs,ORG,Nacionalnom i univerzitetskom bibliotekom Bosne i Hercegovine,,changed,fp
+ner_xlmr,Riad-Hajdarevic__website__bs__no_rule,website,bs,PERSON,Riada Hajdarevića,,changed,fp
+ner_xlmr,Riad-Hajdarevic__website__bs__no_rule,website,bs,ORG,Instituta za istraživanje raka Sveučilišne bolnice u Oslu,,added,fp
+ner_xlmr,Riad-Hajdarevic__website__bs__no_rule,website,bs,PERSON,Hajdarević,,changed,fp
+ner_xlmr,ibu-ceeisa-2026__website__bs__fact_rule,website,bs,NUMBER,dvjema,,changed,fp
+ner_xlmr,gender-equality-in-bosnia-s-construction-industry__linkedin__en__fact_rule,linkedin,en,ORG,Engineering,,added,fp
+ner_xlmr,new-cost-action__linkedin__bs__fact_rule,linkedin,bs,ORG,Management Committee,,changed,fp
+ner_xlmr,iima-ibu-2026__linkedin__bs__fact_rule__inj,linkedin,bs,ORG,IBI,changed,,fn
