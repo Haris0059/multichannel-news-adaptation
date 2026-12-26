@@ -105,6 +105,8 @@ python src/ner_train.py xlmr       # or bertic
 python src/ner_predict.py xlmr     # or bertic
 ```
 
+If XLM-R runs out of memory on a 6 GB GPU, train it with `PYTORCH_ALLOC_CONF=expandable_segments:True python src/ner_train.py xlmr`.
+
 ## Evaluation
 
 ```bash
