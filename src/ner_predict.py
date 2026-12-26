@@ -1,26 +1,24 @@
 import json
+import re
 import sys
 from pathlib import Path
 
 from transformers import pipeline
 
 from compare import article_lang, compare_facts
+from pick_test_posts import read_articles, read_jsonl
 
-ARTICLES_PATH = Path("data/processed/cleaned.jsonl")
 POSTS_PATHS = [
     Path("data/processed/posts.jsonl"),
     Path("data/processed/posts_injected.jsonl"),
 ]
 EDGE_CHARS = " .,;:!?\"'()“”„"
-
-
-def read_jsonl(path):
-    with path.open("r", encoding="utf-8") as f:
-        return [json.loads(line) for line in f]
+TAG = re.compile(r"[#@]\w[\w.]*")  # hashtags and handles are not facts (rule G7)
 
 
 def extract(ner, text):
     """Facts the model finds, paragraph by paragraph, with positions in the whole text."""
+    tags = [m.span() for m in TAG.finditer(text)]
     facts, offset = [], 0
     for paragraph in text.split("\n"):
         for e in ner(paragraph) if paragraph.strip() else []:
@@ -30,7 +28,8 @@ def extract(ner, text):
                 start += 1
             while end > start and text[end - 1] in EDGE_CHARS:
                 end -= 1
-            if start < end:
+            in_tag = any(a <= start < b for a, b in tags)
+            if start < end and not in_tag:
                 facts.append(
                     {
                         "text": text[start:end],
@@ -52,7 +51,7 @@ def main():
     ner = pipeline(
         "token-classification", model=f"models/ner-{key}", aggregation_strategy="first"
     )
-    articles = {a["slug"]: a["content"] for a in read_jsonl(ARTICLES_PATH)}
+    articles = read_articles()
     posts = [post for path in POSTS_PATHS for post in read_jsonl(path)]
 
     article_facts = {}
