@@ -7,6 +7,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
 
+import baseline
 import build_test_set
 import evaluate
 import inject_errors
@@ -741,6 +742,19 @@ def test_name_with_only_symbols():
     source = facts(("IBU", "ORG"), ("&", "ORG"))
     results = compare_facts(source, facts(("“", "ORG"), ("IBU", "ORG")), "en")
     assert [r["label"] for r in results] == ["added", "correct"]
+
+
+def test_baseline_numeric_dates():
+    found = baseline.extract(
+        "Od 21.03.2024. do 18.04. u 17.30, 1,500,000 KM i 3.5 boda"
+    )
+    assert [(f["text"], f["type"]) for f in found] == [
+        ("21.03.2024", "DATE"),
+        ("18.04.", "DATE"),
+        ("17.30", "NUMBER"),
+        ("1,500,000", "NUMBER"),
+        ("3.5", "NUMBER"),
+    ]
 
 
 @pytest.mark.parametrize(

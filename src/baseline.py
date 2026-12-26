@@ -5,19 +5,19 @@ from pathlib import Path
 from compare import article_lang, compare_facts
 from normalize import MONTHS, fold
 from pick_test_posts import OUT_PATH as POSTS_PATH
-from pick_test_posts import read_jsonl
+from pick_test_posts import read_articles, read_jsonl
 
-ARTICLES_PATH = Path("data/processed/cleaned.jsonl")
 OUT_PATH = Path("results/predictions/baseline.jsonl")
 
 MONTH = "|".join(MONTHS)  # january|jan|januar|... in English and Bosnian
 DATE = re.compile(
     rf"\b(?:{MONTH})\s+\d{{1,2}}(?:,?\s+\d{{4}})?\b"  # October 21, 2026
     rf"|\b\d{{1,2}}\.?\s+(?:{MONTH})\b(?:\s+\d{{4}})?"  # 21. oktobra 2026
+    r"|\b(?:0?[1-9]|[12]\d|3[01])\.\s?(?:0?[1-9]|1[0-2])\.(?:\s?\d{4}\b)?(?!\d)"  # 21.10.2026
     r"|\b(?:19|20)\d{2}\b"  # 2026
 )
 TIME = re.compile(r"\b\d{1,2}:\d{2}\b")  # 18:30
-NUMBER = re.compile(r"\b\d+(?:[.,]\d+)?\b")  # 50 or 2,5
+NUMBER = re.compile(r"\b\d+(?:[.,]\d+)*\b")  # 50, 2,5 or 1,500,000
 NAME = re.compile(r"[A-ZČĆŠŽĐ]\w+(?: [A-ZČĆŠŽĐ]\w+)+")  # two or more capitalised words
 
 # a name with one of these in it is an organisation, any other name is a person
@@ -59,9 +59,7 @@ def extract(text):
 
 
 def main():
-    articles = {
-        a["slug"]: f"{a['title']}\n\n{a['content']}" for a in read_jsonl(ARTICLES_PATH)
-    }
+    articles = read_articles()
     posts = read_jsonl(POSTS_PATH)
 
     with OUT_PATH.open("w", encoding="utf-8") as f:
