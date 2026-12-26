@@ -10,6 +10,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
 import build_test_set
 import evaluate
 import inject_errors
+import label_posts
 from compare import article_lang, compare_facts
 from name_tables import TRANSLATIONS
 from normalize import normalize, stem_word
@@ -757,6 +758,34 @@ def test_inject(monkeypatch, reply, text):
     monkeypatch.setattr(inject_errors, "ask", lambda *args: reply)
     result = inject_errors.inject({"id": "p", "text": "In 2026, 20 came"}, "number")
     assert (result and result["text"]) == text
+
+
+def test_label_posts_continues_after_a_stop(tmp_path, monkeypatch):
+    fact = '[{"text": "IBU", "type": "ORG", "label": "correct"}]'
+    replies = iter([fact, "sorry", fact])
+    posts = [{"slug": "a", "text": "IBU"}] * 2
+    out = tmp_path / "sheet.csv"
+    monkeypatch.setattr(label_posts, "OUT_PATH", out)
+    monkeypatch.setattr(label_posts, "read_api_key", lambda: "key")
+    monkeypatch.setattr(label_posts, "read_jsonl", lambda path: posts)
+    monkeypatch.setattr(label_posts, "read_articles", lambda: {"a": "IBU"})
+    monkeypatch.setattr(label_posts, "ask", lambda *args: next(replies))
+
+    with pytest.raises(SystemExit, match="post 2"):
+        label_posts.main()
+    label_posts.main()
+    finished = out.read_bytes()
+    with pytest.raises(SystemExit, match="already finished"):
+        label_posts.main()
+
+    assert out.read_bytes() == finished
+    rows = list(csv.DictReader(out.open(encoding="utf-8-sig", newline="")))
+    assert [(r["n"], r["fact"] or "") for r in rows] == [
+        ("1", ""),
+        ("1", "IBU"),
+        ("2", ""),
+        ("2", "IBU"),
+    ]
 
 
 @pytest.mark.parametrize("n", ["", "1.0", "9"])

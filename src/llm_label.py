@@ -47,10 +47,9 @@ def parse_items(raw):
     if not match:
         return None
     try:
-        items = json.loads(match.group())
+        return json.loads(match.group())
     except json.JSONDecodeError:
         return None
-    return items if isinstance(items, list) else None
 
 
 def locate(items, text):
@@ -81,7 +80,8 @@ def label_with(model, articles, rules):
     done = set()
     if out_path.exists():
         with out_path.open("r", encoding="utf-8") as f:
-            done = {json.loads(line)["id"] for line in f}
+            # an unreadable reply is not done, so it is asked again
+            done = {r["id"] for r in map(json.loads, f) if r["parsed"]}
 
     todo = [a for a in articles if a["slug"] not in done]
     with out_path.open("a", encoding="utf-8") as f:

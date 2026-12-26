@@ -84,7 +84,7 @@ python src/label_posts.py       # data/processed/test_sheet.csv, one row per fac
 - **Injected errors:** Haiku picks one fact and a wrong replacement, and the script swaps it in the text. The requested fact type rotates, so the errors are not mostly dates.
 - **Test posts:** 36 posts with the fact rule, 36 without and 30 with an injected error, the same number from every channel and language. Posts with injected errors are left out when we measure how often the model changes facts.
 
-`label_posts.py` asks Claude Opus 5.5 to mark every fact as `correct`, `changed` or `added`. It stops if the sheet already exists, so a checked sheet is never overwritten. Then we check the sheet by hand, following `docs/labelling_rules.md`:
+`label_posts.py` asks Claude Opus 5.5 to mark every fact as `correct`, `changed` or `added`. It never changes a finished sheet, and after a stop it continues with the posts that are missing. Then we check the sheet by hand, following `docs/labelling_rules.md`:
 
 1. Fix a wrong `type` or `label`, or delete a row that is not a fact.
 2. Read the post and add a row for every fact the model missed, with the same `n` and the fact copied exactly from the post.
