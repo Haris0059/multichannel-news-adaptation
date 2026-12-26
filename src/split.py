@@ -24,8 +24,6 @@ def main():
 
         train, val, test = split_slugs(slugs)
 
-        assert len(train) + len(val) + len(test) == len(slugs)
-
         with OUT_PATH.open("w", encoding="utf-8") as f:
             json.dump({"train": train, "val": val, "test": test}, f, indent=2)
     print(

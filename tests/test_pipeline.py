@@ -205,8 +205,8 @@ DIFFERENT_LOC = [
 ]
 
 
-def stem(text):
-    return normalize(text, "PERSON", "bs")["stem"]
+def stem(text, fact_type="PERSON"):
+    return normalize(text, fact_type, "bs")["stem"]
 
 
 @pytest.mark.parametrize("text, fact_type, lang, expected", NORMALIZE_CASES)
@@ -252,18 +252,14 @@ def test_translations_do_not_collide():
             assert stems.setdefault(stem_word(form), english) == english, form
 
 
-def loc_stem(text):
-    return normalize(text, "LOC", "bs")["stem"]
-
-
 @pytest.mark.parametrize("a, b", SAME_LOC)
 def test_loc_aliases(a, b):
-    assert loc_stem(a) == loc_stem(b)
+    assert stem(a, "LOC") == stem(b, "LOC")
 
 
 @pytest.mark.parametrize("a, b", DIFFERENT_LOC)
 def test_different_places(a, b):
-    assert loc_stem(a) != loc_stem(b)
+    assert stem(a, "LOC") != stem(b, "LOC")
 
 
 def facts(*items):
