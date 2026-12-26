@@ -7,6 +7,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
 
+import build_test_set
 import evaluate
 from compare import article_lang, compare_facts
 from name_tables import TRANSLATIONS
@@ -738,3 +739,13 @@ def test_name_with_only_symbols():
     source = facts(("IBU", "ORG"), ("&", "ORG"))
     results = compare_facts(source, facts(("“", "ORG"), ("IBU", "ORG")), "en")
     assert [r["label"] for r in results] == ["added", "correct"]
+
+
+@pytest.mark.parametrize("n", ["", "1.0", "9"])
+def test_build_test_set_reports_a_wrong_n(tmp_path, monkeypatch, n):
+    sheet = tmp_path / "sheet.csv"
+    sheet.write_text(f"n,fact,type,label\n{n},IBU,ORG,correct\n", encoding="utf-8")
+    monkeypatch.setattr(build_test_set, "SHEET_PATH", sheet)
+    monkeypatch.setattr(build_test_set, "read_jsonl", lambda path: POSTS)
+    with pytest.raises(SystemExit, match="row 2: IBU has n"):
+        build_test_set.main()

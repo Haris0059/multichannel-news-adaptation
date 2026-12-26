@@ -28,7 +28,12 @@ def main():
         rows = [{**row, "row": i} for i, row in enumerate(csv.DictReader(f), 2)]
 
     test_set = []
-    problems = []
+    numbers = {str(n) for n in range(1, len(posts) + 1)}
+    problems = [
+        f"row {r['row']}: {r['fact']} has n = {r['n']!r}"
+        for r in rows
+        if r["fact"] and r["n"] not in numbers
+    ]
     for n, post in enumerate(posts, 1):
         facts = [r for r in rows if r["n"] == str(n) and r["fact"]]
         # longest first, so "IBU" does not take the place of "IBU Library"
