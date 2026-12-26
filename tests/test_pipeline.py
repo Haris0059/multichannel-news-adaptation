@@ -9,6 +9,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
 
 import build_test_set
 import evaluate
+import inject_errors
 from compare import article_lang, compare_facts
 from name_tables import TRANSLATIONS
 from normalize import normalize, stem_word
@@ -739,6 +740,23 @@ def test_name_with_only_symbols():
     source = facts(("IBU", "ORG"), ("&", "ORG"))
     results = compare_facts(source, facts(("“", "ORG"), ("IBU", "ORG")), "en")
     assert [r["label"] for r in results] == ["added", "correct"]
+
+
+@pytest.mark.parametrize(
+    "reply, text",
+    [
+        ('{"old": "20", "new": "30"}', "In 2026, 30 came"),
+        ('{"old": "202", "new": "30"}', None),
+        ('{"old": "", "new": "30"}', None),
+        ('{"from": "20"}', None),
+        ("[]", None),
+        ("sorry", None),
+    ],
+)
+def test_inject(monkeypatch, reply, text):
+    monkeypatch.setattr(inject_errors, "ask", lambda *args: reply)
+    result = inject_errors.inject({"id": "p", "text": "In 2026, 20 came"}, "number")
+    assert (result and result["text"]) == text
 
 
 @pytest.mark.parametrize("n", ["", "1.0", "9"])

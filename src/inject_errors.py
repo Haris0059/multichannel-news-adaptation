@@ -1,5 +1,6 @@
 import json
 import random
+import re
 from pathlib import Path
 
 from ai import ask, read_api_key
@@ -28,18 +29,26 @@ def inject(post, fact_type):
     except json.JSONDecodeError:
         return None
 
-    if change["old"] not in post["text"]:
+    if not isinstance(change, dict):
         return None
+    old, new = change.get("old"), change.get("new")
+    if not (isinstance(old, str) and isinstance(new, str) and old and new):
+        return None
+    # whole words only, so "20" does not match inside "2026"
+    match = re.search(rf"(?<!\w){re.escape(old)}(?!\w)", post["text"])
+    if match is None:
+        return None
+    start, end = match.span()
 
     return {
         **post,
         "id": post["id"] + "__inj",
         "source_id": post["id"],
         "injected": True,
-        "text": post["text"].replace(change["old"], change["new"], 1),
+        "text": post["text"][:start] + new + post["text"][end:],
         "change": {
             **change,
-            "start": post["text"].index(change["old"]),
+            "start": start,
             "asked_type": fact_type,
         },
     }
