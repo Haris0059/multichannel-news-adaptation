@@ -58,7 +58,7 @@ flowchart TD
 | Post generation and injected errors | `src/generate_posts.py`, `src/inject_errors.py` | Haris | Done: 300 posts and 50 with one injected error, by Claude Haiku 5.5 |
 | Test set | `src/pick_test_posts.py`, `src/label_posts.py`, `src/build_test_set.py` → `data/processed/test_set.jsonl` | Haris, checked by all | 102 posts picked; labelled by Opus 5.5 on 21.12; team check to do. The committed file is still v1 (60 older posts) |
 | Baseline | `src/baseline.py` | Haris | Done |
-| Normalisation, comparison, evaluation | `src/normalize.py`, `src/name_tables.py`, `src/compare.py`, `src/evaluate.py` | Abdurrahman | Done, 197 tests. Bosnian names matched to English since 21.12; the NER predictions need a rerun |
+| Normalisation, comparison, evaluation | `src/normalize.py`, `src/name_tables.py`, `src/compare.py`, `src/evaluate.py` | Abdurrahman | Done, 213 tests. Bosnian names matched to English since 21.12 |
 | Annotation, cross-review, error analysis | | All | To do |
 
 ## What flows between stages
@@ -66,4 +66,4 @@ flowchart TD
 - A **fact** is a span `{text, type, start, end}` with one of PERSON, ORG, LOC, DATE, TIME, NUMBER.
 - Each method finds facts in the source article and in the post. `compare.py` labels every post fact as `correct`, `changed` or `added`.
 - `evaluate.py` scores those labels against the test set, where `changed` and `added` are the errors to catch. It also reports how often each prompt changes facts, leaving out the posts with injected errors.
-- Most source articles are English. Four are Bosnian, so `compare_facts` takes the source language as an argument.
+- Most source articles are English. Eight are Bosnian or in both languages, so `compare_facts` takes the source language as an argument.
